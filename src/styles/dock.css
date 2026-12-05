@@ -1,11 +1,26 @@
 /* ============================================================================
- * dock.css — BOTÃO FLUTUANTE TRANSPARENTE "GUIA DO PARAÍSO" NA LATERAL ESQUERDA
+ * dock.css — BOTÃO FLUTUANTE TRANSPARENTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
  * ----------------------------------------------------------------------------
- * Estado fechado: apenas 1 pílula horizontal compacta e translúcida com ícone
- * e título "Guia do Paraíso" no canto esquerdo.
- * Estado aberto (ao clicar/tocar): exibe a lista completa das 11 opções.
- * Apenas o item ativo/selecionado acende em azul.
+ * - Estado normal: pílula horizontal compacta com pulso suave chamando atenção.
+ * - Móvel: arrastável para qualquer ponto da tela (salva posição).
+ * - Toque duplo no botão: recolhe para um micro-ícone discreto; toque duplo
+ *   novamente restaura o botão "Guia do Paraíso".
+ * - Estado aberto (1 clique/toque): lista completa das 11 opções; apenas o
+ *   item selecionado/ativo acende em azul.
  * ==========================================================================*/
+
+@keyframes guia-pulso-suave {
+  0%, 100% {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), 0 0 0 0 rgba(212, 163, 89, 0.42);
+    border-color: rgba(212, 163, 89, 0.45);
+    opacity: 0.92;
+  }
+  50% {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 16px 3px rgba(212, 163, 89, 0.38);
+    border-color: rgba(236, 200, 128, 0.85);
+    opacity: 1;
+  }
+}
 
 .dock-lateral {
   position: fixed;
@@ -19,7 +34,11 @@
   pointer-events: none;
 }
 
-/* Botão principal fechado (horizontal compacto e transparente) */
+.dock-lateral.dock-lateral--movido {
+  transform: none;
+}
+
+/* Botão principal fechado (horizontal compacto, transparente, móvel e com pulso suave) */
 .dock-lateral__gatilho {
   pointer-events: auto;
   display: inline-flex;
@@ -27,23 +46,32 @@
   gap: 7px;
   padding: 8px 13px;
   border-radius: 999px;
-  background: rgba(4, 25, 31, 0.56);
-  border: 1px solid rgba(212, 163, 89, 0.42);
+  background: rgba(4, 25, 31, 0.58);
+  border: 1px solid rgba(212, 163, 89, 0.45);
   color: #F4EADA;
   font-family: var(--fonte-rotulos, 'Quicksand', sans-serif);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: guia-pulso-suave 2.8s ease-in-out infinite;
+  transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
 }
 
 .dock-lateral__gatilho:hover {
-  background: rgba(4, 25, 31, 0.85);
-  border-color: rgba(212, 163, 89, 0.72);
-  transform: translateX(2px);
+  background: rgba(4, 25, 31, 0.86);
+  border-color: rgba(236, 200, 128, 0.85);
+}
+
+.dock-lateral.arrastando .dock-lateral__gatilho {
+  cursor: grabbing;
+  animation: none;
+  background: rgba(4, 25, 31, 0.88);
+  border-color: rgba(236, 200, 128, 0.9);
 }
 
 .dock-lateral__gatilho-icone {
@@ -52,6 +80,29 @@
   justify-content: center;
   color: #ECC880;
   flex-shrink: 0;
+}
+
+.dock-lateral__gatilho-texto {
+  display: inline-block;
+  transition: max-width 0.2s ease, opacity 0.18s ease;
+}
+
+/* Estado minimizado (toque duplo fecha o título/pílula e deixa só um micro-ícone) */
+.dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
+  padding: 7px;
+  gap: 0;
+  background: rgba(4, 25, 31, 0.42);
+  border-color: rgba(212, 163, 89, 0.30);
+  animation: none;
+  opacity: 0.68;
+}
+
+.dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho:hover {
+  opacity: 1;
+}
+
+.dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-texto {
+  display: none;
 }
 
 .dock-lateral.dock-lateral--aberto .dock-lateral__gatilho {
@@ -68,9 +119,9 @@
   overflow-y: auto;
   padding: 10px;
   border-radius: 18px;
-  background: rgba(4, 25, 31, 0.92);
+  background: rgba(4, 25, 31, 0.94);
   border: 1px solid rgba(212, 163, 89, 0.38);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -192,5 +243,15 @@
     padding: 7px 11px;
     font-size: 0.73rem;
     gap: 6px;
+  }
+
+  .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
+    padding: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-lateral__gatilho {
+    animation: none;
   }
 }

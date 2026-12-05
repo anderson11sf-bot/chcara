@@ -1,9 +1,11 @@
 /* ============================================================================
- * dockLateral.js — BOTÃO FLUTUANTE "GUIA DO PARAÍSO" NA LATERAL ESQUERDA
+ * dockLateral.js — BOTÃO FLUTUANTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
  * ----------------------------------------------------------------------------
- * Fica fechado como apenas 1 botão horizontal compacto com título.
- * Abre o menu completo com os 11 atalhos somente quando o usuário clica/toca.
- * Apenas o item selecionado (ou seção ativa na tela) acende em azul.
+ * - Pulso suave contínuo para chamar atenção sem atrapalhar.
+ * - Arrastável para qualquer ponto da tela (mouse e toque), com posição salva.
+ * - 1 clique/toque abre a lista com os 11 atalhos (apenas o selecionado fica azul).
+ * - 2 cliques/toques seguidos recolhem para um micro-ícone (e 2 cliques/toques
+ *   restauram o botão "Guia do Paraíso").
  * ==========================================================================*/
 
 import config from '../config.js';
@@ -11,12 +13,21 @@ import { icone } from './icones.js';
 import { irPara } from './scroll.js';
 import { ativarModoContato } from './secoes.js';
 import { montarLinkWhatsApp } from './whatsapp.js';
+import { clamp, lerStorage, gravarStorage } from './utils.js';
+
+const CHAVE_POSICAO = 'pd-guia-pos-v1';
+const CHAVE_MINIMIZADO = 'pd-guia-min-v1';
+const LIMIAR_ARRASTE = 6;
+const MARGEM = 10;
+const JANELA_DUPLO_TOQUE_MS = 320;
 
 let dockEl = null;
 let gatilhoEl = null;
 let painelEl = null;
 let iniciado = false;
 let aberto = false;
+let minimizado = false;
+let pos = null;
 
 function obterItensDock() {
   const earthUrl = config.propriedades?.earthLink || config.localizacao?.earthLink;
@@ -24,16 +35,16 @@ function obterItensDock() {
   const waUrl = montarLinkWhatsApp('faleConosco');
 
   return [
-    { id: 'imagens', rotulo: 'Imagens locais', icone: 'imagem', alvo: '#efeito-paraiso .carrossel-profundidade', spy: '#efeito-paraiso' },
-    { id: 'video', rotulo: 'Vídeo local', icone: 'video', alvo: '#efeito-paraiso', spy: '#efeito-paraiso' },
-    { id: 'localizacao', rotulo: 'Localização', icone: 'pin', alvo: '#localizacao', spy: '#localizacao' },
+    { id: 'imagens', rotulo: 'Imagens locais', icone: 'imagem', alvo: '#efeito-paraiso .carrossel-profundidade' },
+    { id: 'video', rotulo: 'Vídeo local', icone: 'video', alvo: '#efeito-paraiso' },
+    { id: 'localizacao', rotulo: 'Localização', icone: 'pin', alvo: '#localizacao' },
     { id: 'earth', rotulo: 'Google Earth', icone: 'globo', href: earthUrl, externo: true },
-    { id: 'projetos', rotulo: 'Projetos', icone: 'casa', alvo: '#possibilidades', spy: '#possibilidades' },
-    { id: 'sjc', rotulo: 'São José dos Campos', icone: 'cidade', alvo: '#sao-jose', spy: '#sao-jose' },
-    { id: 'infra', rotulo: 'Infraestrutura', icone: 'fibra', alvo: '#infraestrutura', spy: '#infraestrutura' },
+    { id: 'projetos', rotulo: 'Projetos', icone: 'casa', alvo: '#possibilidades' },
+    { id: 'sjc', rotulo: 'São José dos Campos', icone: 'cidade', alvo: '#sao-jose' },
+    { id: 'infra', rotulo: 'Infraestrutura', icone: 'fibra', alvo: '#infraestrutura' },
     { id: 'whatsapp', rotulo: 'Fale conosco', icone: 'chat', href: waUrl, externo: true },
-    { id: 'visita', rotulo: 'Agendar visita', icone: 'calendario', alvo: '#contato', modoForm: 'visita', spy: '#contato' },
-    { id: 'precadastro', rotulo: 'Pré-cadastro de reserva', icone: 'precadastro', alvo: '#contato', modoForm: 'precadastro', spy: '#contato' },
+    { id: 'visita', rotulo: 'Agendar visita', icone: 'calendario', alvo: '#contato', modoForm: 'visita' },
+    { id: 'precadastro', rotulo: 'Pré-cadastro de reserva', icone: 'precadastro', alvo: '#contato', modoForm: 'precadastro' },
     { id: 'instagram', rotulo: 'Instagram', icone: 'instagram', href: igUrl, externo: true }
   ];
 }
@@ -45,12 +56,73 @@ function definirSelecionado(itemId) {
   });
 }
 
+function aplicarPosicao(x, y) {
+  if (!dockEl) return;
+  pos = { x: Math.round(x), y: Math.round(y) };
+  dockEl.classList.add('dock-lateral--movido');
+  dockEl.style.left = `${pos.x}px`;
+  dockEl.style.top = `${pos.y}px`;
+  dockEl.style.right = 'auto';
+  dockEl.style.bottom = 'auto';
+}
+
+function manterDentroDaTela() {
+  if (!dockEl || !pos) return;
+  const w = dockEl.offsetWidth || 130;
+  const h = dockEl.offsetHeight || 36;
+  const maxX = Math.max(MARGEM, window.innerWidth - w - MARGEM);
+  const maxY = Math.max(MARGEM, window.innerHeight - h - MARGEM);
+  const nx = clamp(pos.x, MARGEM, maxX);
+  const ny = clamp(pos.y, MARGEM, maxY);
+  aplicarPosicao(nx, ny);
+}
+
+function garantirPainelVisivelNaTela() {
+  if (!dockEl || !painelEl) return;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pW = painelEl.offsetWidth || 268;
+  const pH = painelEl.offsetHeight || 420;
+  const rect = dockEl.getBoundingClientRect();
+
+  // Se estiver na metade direita, alinha à direita para não cortar fora da viewport
+  let targetLeft = rect.left;
+  if (targetLeft + pW > vw - MARGEM) {
+    targetLeft = Math.max(MARGEM, vw - pW - MARGEM);
+  }
+  let targetTop = rect.top;
+  if (targetTop + pH > vh - MARGEM) {
+    targetTop = Math.max(MARGEM + 54, vh - pH - MARGEM);
+  }
+  if (targetTop < MARGEM + 54) {
+    targetTop = MARGEM + 54;
+  }
+
+  dockEl.classList.add('dock-lateral--movido');
+  dockEl.style.left = `${Math.round(targetLeft)}px`;
+  dockEl.style.top = `${Math.round(targetTop)}px`;
+}
+
+function aplicarMinimizado(valor) {
+  minimizado = Boolean(valor);
+  dockEl?.classList.toggle('dock-lateral--minimizado', minimizado);
+  if (gatilhoEl) {
+    gatilhoEl.setAttribute(
+      'aria-label',
+      minimizado ? 'Toque duas vezes para restaurar Guia do Paraíso' : 'Guia do Paraíso — toque para abrir ou toque 2x para minimizar'
+    );
+  }
+  gravarStorage(CHAVE_MINIMIZADO, minimizado);
+  if (pos) manterDentroDaTela();
+}
+
 function abrirMenu() {
   if (!dockEl || !painelEl || aberto) return;
   aberto = true;
   dockEl.classList.add('dock-lateral--aberto');
   painelEl.hidden = false;
   gatilhoEl?.setAttribute('aria-expanded', 'true');
+  garantirPainelVisivelNaTela();
 }
 
 function fecharMenu() {
@@ -59,6 +131,14 @@ function fecharMenu() {
   dockEl.classList.remove('dock-lateral--aberto');
   painelEl.hidden = true;
   gatilhoEl?.setAttribute('aria-expanded', 'false');
+  if (pos) {
+    aplicarPosicao(pos.x, pos.y);
+    manterDentroDaTela();
+  } else {
+    dockEl.classList.remove('dock-lateral--movido');
+    dockEl.style.left = '';
+    dockEl.style.top = '';
+  }
 }
 
 export function iniciarDockLateral() {
@@ -70,7 +150,7 @@ export function iniciarDockLateral() {
   dockEl.className = 'dock-lateral';
   dockEl.setAttribute('aria-label', 'Guia do Paraíso');
 
-  // Botão horizontal compacto fechado
+  // Botão horizontal compacto móvel
   gatilhoEl = document.createElement('button');
   gatilhoEl.type = 'button';
   gatilhoEl.id = 'dock-lateral-gatilho';
@@ -83,13 +163,14 @@ export function iniciarDockLateral() {
   icGatilho.innerHTML = icone('globo', { tamanho: 15 });
 
   const txtGatilho = document.createElement('span');
+  txtGatilho.className = 'dock-lateral__gatilho-texto';
   txtGatilho.textContent = 'Guia do Paraíso';
 
   gatilhoEl.appendChild(icGatilho);
   gatilhoEl.appendChild(txtGatilho);
   dockEl.appendChild(gatilhoEl);
 
-  // Painel completo (oculto até clicar/tocar no botão)
+  // Painel completo
   painelEl = document.createElement('nav');
   painelEl.id = 'dock-lateral-painel';
   painelEl.className = 'dock-lateral__painel';
@@ -164,9 +245,99 @@ export function iniciarDockLateral() {
 
   painelEl.appendChild(lista);
   dockEl.appendChild(painelEl);
+  document.body.appendChild(dockEl);
 
+  // Restaura estado minimizado e posição salva
+  const minSalvo = lerStorage(CHAVE_MINIMIZADO, false);
+  if (minSalvo === true) {
+    aplicarMinimizado(true);
+  } else {
+    aplicarMinimizado(false);
+  }
+
+  const salva = lerStorage(CHAVE_POSICAO, null);
+  if (salva && typeof salva.x === 'number' && typeof salva.y === 'number') {
+    aplicarPosicao(salva.x, salva.y);
+    manterDentroDaTela();
+  }
+
+  // Arraste livre para qualquer ponto da tela (Pointer Events)
+  let arrastando = false;
+  let moveu = false;
+  let ponteiroId = null;
+  let inicio = { x: 0, y: 0 };
+  let offset = { x: 0, y: 0 };
+
+  gatilhoEl.addEventListener('pointerdown', (ev) => {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    ponteiroId = ev.pointerId;
+    try { gatilhoEl.setPointerCapture?.(ev.pointerId); } catch {}
+
+    const rect = dockEl.getBoundingClientRect();
+    offset = { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    inicio = { x: ev.clientX, y: ev.clientY };
+    arrastando = true;
+    moveu = false;
+  });
+
+  window.addEventListener('pointermove', (ev) => {
+    if (!arrastando || ev.pointerId !== ponteiroId) return;
+    const dx = ev.clientX - inicio.x;
+    const dy = ev.clientY - inicio.y;
+    if (!moveu && Math.hypot(dx, dy) < LIMIAR_ARRASTE) return;
+
+    moveu = true;
+    dockEl.classList.add('arrastando');
+
+    const w = dockEl.offsetWidth || 130;
+    const h = dockEl.offsetHeight || 36;
+    const nx = clamp(ev.clientX - offset.x, MARGEM, Math.max(MARGEM, window.innerWidth - w - MARGEM));
+    const ny = clamp(ev.clientY - offset.y, MARGEM, Math.max(MARGEM, window.innerHeight - h - MARGEM));
+    aplicarPosicao(nx, ny);
+  }, { passive: true });
+
+  const finalizarArraste = (ev) => {
+    if (!arrastando || ev.pointerId !== ponteiroId) return;
+    try { gatilhoEl.releasePointerCapture?.(ev.pointerId); } catch {}
+    arrastando = false;
+    ponteiroId = null;
+    dockEl.classList.remove('arrastando');
+    if (moveu && pos) {
+      gravarStorage(CHAVE_POSICAO, pos);
+    }
+  };
+  window.addEventListener('pointerup', finalizarArraste);
+  window.addEventListener('pointercancel', finalizarArraste);
+
+  window.addEventListener('resize', () => {
+    if (aberto) fecharMenu();
+    else if (pos) manterDentroDaTela();
+  }, { passive: true });
+
+  // Clique simples (abre/fecha menu) vs Toque/clique duplo (minimiza para micro-ícone e restaura)
+  let ultimoToque = 0;
   gatilhoEl.addEventListener('click', (ev) => {
     ev.stopPropagation();
+    if (moveu) {
+      ev.preventDefault();
+      moveu = false;
+      return;
+    }
+
+    const agora = Date.now();
+    if (agora - ultimoToque <= JANELA_DUPLO_TOQUE_MS) {
+      ultimoToque = 0;
+      fecharMenu();
+      aplicarMinimizado(!minimizado);
+      return;
+    }
+    ultimoToque = agora;
+
+    if (minimizado) {
+      // No modo minimizado, 1 toque mostra um leve pulso visual; 2 toques restauram o botão completo
+      return;
+    }
+
     if (aberto) fecharMenu();
     else abrirMenu();
   });
@@ -176,7 +347,6 @@ export function iniciarDockLateral() {
     fecharMenu();
   });
 
-  // Fecha ao clicar/tocar fora ou apertar ESC
   document.addEventListener('click', (ev) => {
     if (aberto && !dockEl.contains(ev.target)) {
       fecharMenu();
@@ -189,7 +359,7 @@ export function iniciarDockLateral() {
     }
   });
 
-  // Destaca em azul somente a seção atualmente visível caso nenhuma ação externa tenha sido escolhida
+  // ScrollSpy: acende em azul apenas a seção visível atualmente
   if ('IntersectionObserver' in window) {
     const mapaSecoes = [
       ['#efeito-paraiso', 'video'],
@@ -204,7 +374,6 @@ export function iniciarDockLateral() {
         if (entry.isIntersecting) {
           const par = mapaSecoes.find(([sel]) => entry.target.matches(sel));
           if (par) {
-            // Não sobrescreve pré-cadastro se estiver ativo no formulário
             const preAtivo = document.querySelector('.form-modo-tab[data-modo="precadastro"].ativo');
             const idAtivo = (par[1] === 'visita' && preAtivo) ? 'precadastro' : par[1];
             definirSelecionado(idAtivo);
@@ -219,6 +388,5 @@ export function iniciarDockLateral() {
     }
   }
 
-  document.body.appendChild(dockEl);
   return dockEl;
 }
