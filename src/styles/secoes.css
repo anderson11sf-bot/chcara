@@ -1491,14 +1491,21 @@
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 163, 89, 0.55) rgba(255, 255, 255, 0.08);
 }
 
 .carrossel-profundidade::-webkit-scrollbar {
   height: 6px;
 }
 
+.carrossel-profundidade::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
 .carrossel-profundidade::-webkit-scrollbar-thumb {
-  background: rgba(212, 163, 89, 0.4);
+  background: rgba(212, 163, 89, 0.55);
   border-radius: 999px;
 }
 
@@ -1519,6 +1526,57 @@
   scroll-snap-align: center;
   background: rgba(4, 25, 31, 0.7);
   transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Indicador visual (barrinha) no celular para iOS e Android */
+.carrossel-profundidade-indicador {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: -8px;
+  margin-bottom: 18px;
+}
+
+.carrossel-profundidade-indicador__barra {
+  width: 28px;
+  height: 5px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(212, 163, 89, 0.28);
+  cursor: pointer;
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.carrossel-profundidade-indicador__barra.ativo {
+  width: 54px;
+  background: rgba(212, 163, 89, 0.85);
+}
+
+@media (max-width: 768px) {
+  .carrossel-profundidade {
+    margin: 20px 0 14px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .carrossel-profundidade__grade {
+    justify-content: flex-start;
+    gap: 14px;
+    min-width: 100%;
+  }
+
+  .card-profundidade {
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .carrossel-profundidade-indicador {
+    display: flex;
+  }
 }
 
 .card-profundidade:hover {

@@ -197,6 +197,36 @@ export function montarEfeitoParaiso() {
 
     carrosselCaixa.appendChild(gradeCards);
     painel.appendChild(carrosselCaixa);
+
+    // Barrinha indicadora mobile (garante visual no iOS e Android)
+    if (P.carrosselCards.length > 1) {
+      const indBox = criar('div', { classe: 'carrossel-profundidade-indicador', 'aria-label': 'Indicador de imagens' });
+      const barras = [];
+      P.carrosselCards.forEach((cData, idx) => {
+        const barra = criar('button', {
+          classe: `carrossel-profundidade-indicador__barra${idx === 0 ? ' ativo' : ''}`,
+          type: 'button',
+          'aria-label': `Ver ${cData.titulo}`
+        });
+        barra.addEventListener('click', () => {
+          const cardsEls = gradeCards.querySelectorAll('.card-profundidade');
+          const alvo = cardsEls[idx];
+          if (alvo) {
+            carrosselCaixa.scrollTo({ left: alvo.offsetLeft, behavior: 'smooth' });
+          }
+        });
+        barras.push(barra);
+        indBox.appendChild(barra);
+      });
+
+      carrosselCaixa.addEventListener('scroll', () => {
+        const w = carrosselCaixa.clientWidth || 1;
+        const idxAtivo = Math.min(barras.length - 1, Math.max(0, Math.round(carrosselCaixa.scrollLeft / w)));
+        barras.forEach((b, i) => b.classList.toggle('ativo', i === idxAtivo));
+      }, { passive: true });
+
+      painel.appendChild(indBox);
+    }
   }
 
   painel.appendChild(criar('hr', { classe: 'divisor-lago' }));
