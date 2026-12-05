@@ -28,6 +28,7 @@ import * as portal3d from './lib/portal3d.js';
 import { montarSecoesMestre, iniciarCarrosselNoticias, iniciarCicloVideosSaoJose } from './lib/secoes.js';
 import { iniciarLightbox } from './lib/lightbox.js';
 import { iniciarDockLateral } from './lib/dockLateral.js';
+import { iniciarGoogleEarthModal } from './lib/googleEarthModal.js';
 import { iniciarAnimacoesEntrada } from './lib/animacoes.js';
 import { iniciarGerenciadorVideos } from './lib/videoManager.js';
 import { iniciarSeo } from './lib/seo.js';
@@ -163,6 +164,7 @@ function arrancarInterno() {
   try { iniciarCicloVideosSaoJose(); } catch (e) { console.warn('[pd] ciclo-sao-jose:', e); }
   try { iniciarLightbox(); } catch (e) { console.warn('[pd] lightbox:', e); }
   try { iniciarDockLateral(); } catch (e) { console.warn('[pd] dock-lateral:', e); }
+  try { iniciarGoogleEarthModal(); } catch (e) { console.warn('[pd] earth-modal:', e); }
   try { iniciarWhatsAppFlutuante(); } catch (e) { console.warn('[pd] wa-flutuante:', e); }
   try { ligarCtasInternos(); } catch (e) { console.warn('[pd] ctas:', e); }
   try { ligarPausaPorVisibilidade(); } catch (e) { console.warn('[pd] pausa:', e); }

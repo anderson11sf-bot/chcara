@@ -91,6 +91,50 @@
   }
 }
 
+@keyframes guia-luz-girar {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Luz verde fluorescente correndo no contorno com cauda em degradê escurecendo atrás */
+.dock-borda-luz {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.8px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.dock-borda-luz::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  height: 520px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 268deg,
+    rgba(6, 40, 20, 0.25) 288deg,
+    rgba(22, 163, 74, 0.58) 318deg,
+    rgba(57, 255, 20, 0.95) 346deg,
+    #b8ff9e 358deg,
+    transparent 360deg
+  );
+  animation: guia-luz-girar 3s linear infinite;
+  will-change: transform;
+}
+
 .dock-lateral {
   position: fixed;
   left: 10px;
@@ -109,6 +153,7 @@
 
 /* Botão principal (móvel, transparente e com transição fluida equilibrada) */
 .dock-lateral__gatilho {
+  position: relative;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -119,7 +164,7 @@
   padding: 0 13px;
   border-radius: 999px;
   background: rgba(4, 25, 31, 0.58);
-  border: 1px solid rgba(212, 163, 89, 0.45);
+  border: 1px solid rgba(212, 163, 89, 0.28);
   color: #F4EADA;
   font-family: var(--fonte-rotulos, 'Quicksand', sans-serif);
   font-size: 0.76rem;
@@ -131,7 +176,7 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  animation: guia-pulso-suave 2.8s ease-in-out infinite;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
   transition:
     max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
     padding 0.48s cubic-bezier(0.22, 1, 0.36, 1),
@@ -156,6 +201,8 @@
 }
 
 .dock-lateral__gatilho-icone {
+  position: relative;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -167,6 +214,8 @@
 }
 
 .dock-lateral__gatilho-texto {
+  position: relative;
+  z-index: 4;
   display: inline-block;
   max-width: 130px;
   opacity: 1;
@@ -235,14 +284,15 @@
 
 /* Painel expandido (aberto somente após clique/toque no botão) */
 .dock-lateral__painel {
+  position: relative;
   pointer-events: auto;
   width: min(268px, calc(100vw - 24px));
   max-height: calc(100svh - 96px);
-  overflow-y: auto;
+  overflow: hidden;
   padding: 10px;
   border-radius: 18px;
   background: rgba(4, 25, 31, 0.94);
-  border: 1px solid rgba(212, 163, 89, 0.38);
+  border: 1px solid rgba(212, 163, 89, 0.28);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.68);
   display: flex;
   flex-direction: column;
@@ -255,6 +305,8 @@
 }
 
 .dock-lateral__topo {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -294,9 +346,14 @@
 }
 
 .dock-lateral__lista {
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .dock-lateral__item {
@@ -375,6 +432,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dock-lateral__gatilho,
+  .dock-borda-luz::before,
   .dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho,
   .dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho-texto {
     animation: none;

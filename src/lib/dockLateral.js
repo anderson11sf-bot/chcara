@@ -12,6 +12,7 @@ import config from '../config.js';
 import { icone } from './icones.js';
 import { irPara } from './scroll.js';
 import { ativarModoContato } from './secoes.js';
+import { abrirModalEarth } from './googleEarthModal.js';
 import { montarLinkWhatsApp } from './whatsapp.js';
 import { clamp, lerStorage, gravarStorage } from './utils.js';
 
@@ -33,7 +34,7 @@ let timerFimEspiada = null;
 let timerFechoHero = null;
 
 function obterItensDock() {
-  const earthUrl = config.propriedades?.earthLink || config.localizacao?.earthLink;
+  const kmlUrl = config.propriedades?.kmlUrl || '/geo/20250121_Geo_Aderbal.kml';
   const igUrl = config.redes?.instagram || 'https://www.instagram.com/paraisodasaguas_sjc/';
   const waUrl = montarLinkWhatsApp('faleConosco');
 
@@ -41,7 +42,7 @@ function obterItensDock() {
     { id: 'imagens', rotulo: 'Imagens locais', icone: 'imagem', alvo: '#efeito-paraiso .carrossel-profundidade' },
     { id: 'video', rotulo: 'Vídeo local', icone: 'video', alvo: '#efeito-paraiso' },
     { id: 'localizacao', rotulo: 'Localização', icone: 'pin', alvo: '#localizacao' },
-    { id: 'earth', rotulo: 'Google Earth', icone: 'globo', href: earthUrl, externo: true },
+    { id: 'earth', rotulo: 'Google Earth', icone: 'globo', href: kmlUrl, earthKml: true },
     { id: 'projetos', rotulo: 'Projetos', icone: 'casa', alvo: '#possibilidades' },
     { id: 'sjc', rotulo: 'São José dos Campos', icone: 'cidade', alvo: '#sao-jose' },
     { id: 'infra', rotulo: 'Infraestrutura', icone: 'fibra', alvo: '#infraestrutura' },
@@ -204,6 +205,11 @@ export function iniciarDockLateral() {
   txtGatilho.className = 'dock-lateral__gatilho-texto';
   txtGatilho.textContent = 'Guia do Paraíso';
 
+  const bordaGatilho = document.createElement('span');
+  bordaGatilho.className = 'dock-borda-luz';
+  bordaGatilho.setAttribute('aria-hidden', 'true');
+
+  gatilhoEl.appendChild(bordaGatilho);
   gatilhoEl.appendChild(icGatilho);
   gatilhoEl.appendChild(txtGatilho);
   dockEl.appendChild(gatilhoEl);
@@ -213,6 +219,11 @@ export function iniciarDockLateral() {
   painelEl.className = 'dock-lateral__painel';
   painelEl.hidden = true;
   painelEl.setAttribute('aria-label', 'Atalhos do projeto');
+
+  const bordaPainel = document.createElement('span');
+  bordaPainel.className = 'dock-borda-luz';
+  bordaPainel.setAttribute('aria-hidden', 'true');
+  painelEl.appendChild(bordaPainel);
 
   const topo = document.createElement('div');
   topo.className = 'dock-lateral__topo';
@@ -245,6 +256,8 @@ export function iniciarDockLateral() {
       a.href = item.href;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
+    } else if (item.earthKml && item.href) {
+      a.href = item.href;
     } else {
       a.href = item.alvo || '#hero';
     }
@@ -269,6 +282,10 @@ export function iniciarDockLateral() {
       if (item.externo) return;
 
       ev.preventDefault();
+      if (item.earthKml) {
+        abrirModalEarth();
+        return;
+      }
       if (item.modoForm) {
         ativarModoContato(item.modoForm, { focar: true });
       }

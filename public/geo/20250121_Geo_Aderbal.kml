@@ -1,0 +1,1669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document>
+	<ex:extension>base64;CooBCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAA</ex:extension>
+	<name>20250121_Geo_Aderbal</name>
+	<Folder id="015BB161F8437DBD2855">
+		<name>Points</name>
+		<Placemark id="12F514835C437DBD2855">
+			<name>Base:Base_01</name>
+			<Point>
+				<coordinates>-46.00058113981,-23.115990176306,723.648192185909</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2D8FA8A859437DBD2855">
+			<name>01</name>
+			<Point>
+				<coordinates>-45.997119151384,-23.118865901616,626.498773003467</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3ABF5F2CBE437DBD2855">
+			<name>02</name>
+			<Point>
+				<coordinates>-45.99726828119401,-23.118400016598,645.2496421986129</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="46450A6F98437DBD2855">
+			<name>03</name>
+			<Point>
+				<coordinates>-45.997295400511,-23.118207350169,657.6602975566969</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5CF32EC2A4437DBD2855">
+			<name>04</name>
+			<Point>
+				<coordinates>-45.997283930892,-23.117866219945,672.353815093553</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="61CC9B0602437DBD2855">
+			<name>05</name>
+			<Point>
+				<coordinates>-45.997196262936,-23.117416955225,684.149131643502</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7E7F6E477B437DBD2855">
+			<name>06</name>
+			<Point>
+				<coordinates>-45.997164953728,-23.117146614066,688.168944266541</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="81D044E9D0437DBD2855">
+			<name>07</name>
+			<Point>
+				<coordinates>-45.99715815508401,-23.117061128706,689.19544418275</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9F9AC1E735437DBD2855">
+			<name>08</name>
+			<Point>
+				<coordinates>-45.997168931639,-23.116937974172,689.572260849991</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A325BFC64B437DBD2855">
+			<name>09</name>
+			<Point>
+				<coordinates>-45.997205447908,-23.116854476114,689.481786450085</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B37CC4981A437DBD2855">
+			<name>10</name>
+			<Point>
+				<coordinates>-45.997290565048,-23.116709928858,688.93167154772</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CE695C162C437DBD2855">
+			<name>11</name>
+			<Point>
+				<coordinates>-45.9975530481,-23.116356183752,685.129532068834</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D0EF7920AE437DBD2855">
+			<name>12</name>
+			<Point>
+				<coordinates>-45.997707575147,-23.116205785865,684.807415220556</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E8359CEBDE437DBD2855">
+			<name>13</name>
+			<Point>
+				<coordinates>-45.997768339521,-23.116157801874,685.130483836351</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F4A3CB822B437DBD2855">
+			<name>14</name>
+			<Point>
+				<coordinates>-45.997767333273,-23.1161564267,685.24255981288</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="10107F6452A437DBD2855">
+			<name>15</name>
+			<Point>
+				<coordinates>-45.997950133982,-23.11602971934,685.374957882716</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="11C588AC521437DBD2855">
+			<name>16</name>
+			<Point>
+				<coordinates>-45.997965186458,-23.116018363575,685.418308965507</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1202072391D437DBD2855">
+			<name>17</name>
+			<Point>
+				<coordinates>-45.997964486241,-23.116016536946,685.543465040541</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="13587A9496F437DBD2855">
+			<name>18</name>
+			<Point>
+				<coordinates>-45.998210412064,-23.115880539527,686.048048427419</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="14778DDF8B1437DBD2855">
+			<name>19</name>
+			<Point>
+				<coordinates>-45.99844515722301,-23.11577062396699,687.948697984732</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="15D90F08FBF437DBD2855">
+			<name>20</name>
+			<Point>
+				<coordinates>-45.998444467744,-23.115769369403,688.027111427441</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="169DCED689C437DBD2855">
+			<name>21</name>
+			<Point>
+				<coordinates>-45.998574612667,-23.115701465567,689.661004556812</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="17505631F18437DBD2855">
+			<name>22</name>
+			<Point>
+				<coordinates>-45.99857499437401,-23.115702302501,689.532814943842</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="18DFBFF2C06437DBD2855">
+			<name>23</name>
+			<Point>
+				<coordinates>-45.998690913669,-23.115618575039,691.963214633681</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="199C8715D76437DBD2855">
+			<name>24</name>
+			<Point>
+				<coordinates>-45.998690315955,-23.115617967646,692.159342034636</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1A8404AA6B7437DBD2855">
+			<name>25</name>
+			<Point>
+				<coordinates>-45.998877400448,-23.115460517925,696.90174607738</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1BE7E8060F0437DBD2855">
+			<name>26</name>
+			<Point>
+				<coordinates>-45.998879127193,-23.115459344358,696.806471024556</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1C2EDCDA378437DBD2855">
+			<name>27</name>
+			<Point>
+				<coordinates>-45.99905763118299,-23.115267902514,702.878527276923</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1D5D92A91D3437DBD2855">
+			<name>28</name>
+			<Point>
+				<coordinates>-45.999125901621,-23.115176937855,705.625839464804</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1EA9CA09A00437DBD2855">
+			<name>29</name>
+			<Point>
+				<coordinates>-45.999227673304,-23.115036781768,710.065494796855</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1F41EC000AA437DBD2855">
+			<name>30</name>
+			<Point>
+				<coordinates>-45.99933292952801,-23.114907800263,713.975391062118</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="208963887AF437DBD2855">
+			<name>31</name>
+			<Point>
+				<coordinates>-45.999330031524,-23.1149089298,713.956934847786</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="21CF72054E4437DBD2855">
+			<name>32</name>
+			<Point>
+				<coordinates>-45.999547309127,-23.11472712151,721.397101300685</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="22E2AF3FDD1437DBD2855">
+			<name>33</name>
+			<Point>
+				<coordinates>-45.99964725032401,-23.114639024554,724.252268453977</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="23F24565C64437DBD2855">
+			<name>34</name>
+			<Point>
+				<coordinates>-45.999819734177,-23.114474470096,725.589486370136</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="24E9BC4E4D0437DBD2855">
+			<name>35</name>
+			<Point>
+				<coordinates>-45.999818128411,-23.114473565636,725.781185222706</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="255E8D30B7E437DBD2855">
+			<name>36</name>
+			<Point>
+				<coordinates>-46.000828877609,-23.114882559258,731.854967740135</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2699AA43C9B437DBD2855">
+			<name>37</name>
+			<Point>
+				<coordinates>-46.001121147159,-23.115030202451,746.63752383499</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="27317F781B5437DBD2855">
+			<name>38</name>
+			<Point>
+				<coordinates>-46.001234376478,-23.115091346593,751.26014096646</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="28BEE20A8F7437DBD2855">
+			<name>39</name>
+			<Point>
+				<coordinates>-46.001234922797,-23.115090209313,751.426063223659</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="298DFFE7AC7437DBD2855">
+			<name>40</name>
+			<Point>
+				<coordinates>-46.001316230723,-23.115128436051,753.617848656057</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2AF67F8955E437DBD2855">
+			<name>41</name>
+			<Point>
+				<coordinates>-46.001483423242,-23.11519637419901,755.978606812909</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2B9FC1B40AE437DBD2855">
+			<name>42</name>
+			<Point>
+				<coordinates>-46.001483741457,-23.115195296446,756.155164195141</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2C5F494041E437DBD2855">
+			<name>43</name>
+			<Point>
+				<coordinates>-46.0014210657,-23.115390859805,753.406489464669</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2DE5F60A2C6437DBD2855">
+			<name>44</name>
+			<Point>
+				<coordinates>-46.001213316627,-23.116019663552,737.7115742869471</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2E1FF947C2D437DBD2855">
+			<name>45</name>
+			<Point>
+				<coordinates>-46.001147938021,-23.116200217501,731.941921816224</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2F4EF676E2B437DBD2855">
+			<name>46</name>
+			<Point>
+				<coordinates>-46.001115805334,-23.116276097404,729.453410502667</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="30FA0D5C408437DBD2855">
+			<name>47</name>
+			<Point>
+				<coordinates>-46.00107437184499,-23.11634383147,727.12207560971</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3170A0ED6ED437DBD2855">
+			<name>48</name>
+			<Point>
+				<coordinates>-46.00087285388799,-23.116624914956,716.773009636678</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="32CDB7E373D437DBD2855">
+			<name>49</name>
+			<Point>
+				<coordinates>-46.000723658106,-23.116835849609,708.8160656003511</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="33A170CCB1F437DBD2855">
+			<name>50</name>
+			<Point>
+				<coordinates>-46.000689419166,-23.116900659356,706.5678097042171</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="34750CDFD14437DBD2855">
+			<name>51</name>
+			<Point>
+				<coordinates>-46.00049263418299,-23.11730846195501,696.3277970289861</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="356B2ABEE0D437DBD2855">
+			<name>52</name>
+			<Point>
+				<coordinates>-46.000435547591,-23.117424472767,694.5920003217981</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="36CCDE126DB437DBD2855">
+			<name>53</name>
+			<Point>
+				<coordinates>-46.000382423779,-23.117529143837,692.751760400943</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="37DE8BAB15B437DBD2855">
+			<name>54</name>
+			<Point>
+				<coordinates>-46.000317998337,-23.117637947434,689.888637978109</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3873E252C84437DBD2855">
+			<name>55</name>
+			<Point>
+				<coordinates>-46.000086827048,-23.118035763976,677.6625775767791</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="392DCC51894437DBD2855">
+			<name>56</name>
+			<Point>
+				<coordinates>-46.00003978635399,-23.118159379129,673.8680537248911</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3A846C9BA8E437DBD2855">
+			<name>57</name>
+			<Point>
+				<coordinates>-46.000007396402,-23.118267794817,669.858099007296</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3B3E1BB503F437DBD2855">
+			<name>58</name>
+			<Point>
+				<coordinates>-45.999988431497,-23.118346978063,664.515785974429</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3CEB89EBAA5437DBD2855">
+			<name>59</name>
+			<Point>
+				<coordinates>-45.999986521564,-23.118611013344,645.8464558715081</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3DCCBC4DE66437DBD2855">
+			<name>60</name>
+			<Point>
+				<coordinates>-45.999998977977,-23.118838643167,635.1679566792631</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3E65DA91C5B437DBD2855">
+			<name>61</name>
+			<Point>
+				<coordinates>-46.000016087,-23.118948587741,627.1948184050981</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3F8817D7CBF437DBD2855">
+			<name>62</name>
+			<Point>
+				<coordinates>-46.00007943839699,-23.11937427076199,625.07430095372</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="405E044304A437DBD2855">
+			<name>63</name>
+			<Point>
+				<coordinates>-45.999839938275,-23.119524177496,625.27425958003</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="41D928A03C1437DBD2855">
+			<name>64</name>
+			<Point>
+				<coordinates>-45.999887855218,-23.119492022149,625.5648210967991</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="423AC7BE256437DBD2855">
+			<name>65</name>
+			<Point>
+				<coordinates>-45.999730398578,-23.11958765324,625.275576249427</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="43267965DCF437DBD2855">
+			<name>66</name>
+			<Point>
+				<coordinates>-45.999614819827,-23.119605741739,625.424152229643</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="443FC70CCD9437DBD2855">
+			<name>67</name>
+			<Point>
+				<coordinates>-45.999652223849,-23.119628999993,625.5376251434909</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="45526A528F0437DBD2855">
+			<name>68</name>
+			<Point>
+				<coordinates>-45.99966290582199,-23.1196303843,625.635525525944</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="46E691674D9437DBD2855">
+			<name>69</name>
+			<Point>
+				<coordinates>-45.99935991178199,-23.119513183792,625.8201318493529</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="473FB3EF5D0437DBD2855">
+			<name>70</name>
+			<Point>
+				<coordinates>-45.999256851318,-23.119502364984,626.1616531070559</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="48577E8EADB437DBD2855">
+			<name>71</name>
+			<Point>
+				<coordinates>-45.999209361285,-23.119444766615,625.527764226592</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="499E8BB424A437DBD2855">
+			<name>72</name>
+			<Point>
+				<coordinates>-45.999084926395,-23.119399274778,625.7060558819929</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4A2D8D2B170437DBD2855">
+			<name>73</name>
+			<Point>
+				<coordinates>-45.99906112737401,-23.119379161005,625.819209101153</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4B7501D49C0437DBD2855">
+			<name>74</name>
+			<Point>
+				<coordinates>-45.998922212423,-23.11930797627,625.830334927606</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4C160C9B3A3437DBD2855">
+			<name>75</name>
+			<Point>
+				<coordinates>-45.99886947774899,-23.119308541581,626.013679550918</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4D3CE9FFADF437DBD2855">
+			<name>76</name>
+			<Point>
+				<coordinates>-45.99874379283,-23.119306220269,625.947063033356</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4E7E861556F437DBD2855">
+			<name>77</name>
+			<Point>
+				<coordinates>-45.998665381905,-23.119305303536,625.788683111472</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="4F89DB5282F437DBD2855">
+			<name>78</name>
+			<Point>
+				<coordinates>-45.998627779032,-23.119299601844,626.287874102287</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5086C7B1888437DBD2855">
+			<name>79</name>
+			<Point>
+				<coordinates>-45.998604366177,-23.119290954348,625.580303197917</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="51E910A3958437DBD2855">
+			<name>80</name>
+			<Point>
+				<coordinates>-45.998470448761,-23.119247631611,625.679148777247</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="523A94A2529437DBD2855">
+			<name>81</name>
+			<Point>
+				<coordinates>-45.998381603265,-23.119234220227,626.01159819345</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="536FE53DD9A437DBD2855">
+			<name>82</name>
+			<Point>
+				<coordinates>-45.998270323411,-23.119222042498,626.21208064667</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="54D7C709676437DBD2855">
+			<name>83</name>
+			<Point>
+				<coordinates>-45.998236284403,-23.119201139389,625.949740020922</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="55C0F9E934D437DBD2855">
+			<name>84</name>
+			<Point>
+				<coordinates>-45.99810177920601,-23.119186133543,626.112069155453</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="563F1BCD338437DBD2855">
+			<name>85</name>
+			<Point>
+				<coordinates>-45.998072358129,-23.11914859366,626.0223231542769</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="577E395B1BB437DBD2855">
+			<name>86</name>
+			<Point>
+				<coordinates>-45.99805308870499,-23.119132728408,626.128513730495</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="58F6547D4BE437DBD2855">
+			<name>87</name>
+			<Point>
+				<coordinates>-45.998026971986,-23.119118962908,626.1336284255519</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="59BC263CF1B437DBD2855">
+			<name>88</name>
+			<Point>
+				<coordinates>-45.997857402886,-23.119395015929,626.665231163977</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5A6D1DF6CD8437DBD2855">
+			<name>89</name>
+			<Point>
+				<coordinates>-45.998062901029,-23.119489592794,626.92907547894</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5B7136FBF3B437DBD2855">
+			<name>90</name>
+			<Point>
+				<coordinates>-45.998033769861,-23.119529413913,626.826409315123</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5CBA46A7723437DBD2855">
+			<name>91</name>
+			<Point>
+				<coordinates>-45.99796865300101,-23.119496665289,626.75235118567</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5D20ED7A2B2437DBD2855">
+			<name>92</name>
+			<Point>
+				<coordinates>-45.997989398323,-23.11945353242,626.787841145313</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5E4CFC60CC5437DBD2855">
+			<name>93</name>
+			<Point>
+				<coordinates>-45.997892790299,-23.119418918602,626.724478374599</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5F2B0DF8100437DBD2855">
+			<name>94</name>
+			<Point>
+				<coordinates>-45.997875479863,-23.119457968405,626.631435280098</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6036DCEA85E437DBD2855">
+			<name>95</name>
+			<Point>
+				<coordinates>-45.997754677751,-23.119377710454,626.693171617007</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="61E92531429437DBD2855">
+			<name>96</name>
+			<Point>
+				<coordinates>-45.997741856976,-23.119416676281,626.616147854729</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="62E6C984BF0437DBD2855">
+			<name>97</name>
+			<Point>
+				<coordinates>-45.997565362537,-23.119295588428,626.363830336733</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6317D786487437DBD2855">
+			<name>98</name>
+			<Point>
+				<coordinates>-45.997284524066,-23.119138575101,626.619318458615</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6404DA76319437DBD2855">
+			<name>99</name>
+			<Point>
+				<coordinates>-45.99723898470999,-23.119091879101,626.706924780636</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="65E45D46DD2437DBD2855">
+			<name>100</name>
+			<Point>
+				<coordinates>-45.997152417859,-23.118971146773,627.138117795242</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="66670AD5EFA437DBD2855">
+			<name>101</name>
+			<Point>
+				<coordinates>-45.99716972553299,-23.118949048869,627.220808641128</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="677391C6D94437DBD2855">
+			<name>102</name>
+			<Point>
+				<coordinates>-45.99717244577,-23.118947732282,627.228915610551</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6889BECD3B2437DBD2855">
+			<name>103</name>
+			<Point>
+				<coordinates>-45.997149015494,-23.118911314257,627.122101806143</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="69D349F07CA437DBD2855">
+			<name>104</name>
+			<Point>
+				<coordinates>-45.997136854147,-23.118886131356,627.066876533921</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6A870B42A2B437DBD2855">
+			<name>105</name>
+			<Point>
+				<coordinates>-45.99716679012,-23.118926362174,627.278451505481</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6B2F746C3E5437DBD2855">
+			<name>106</name>
+			<Point>
+				<coordinates>-45.99717662969701,-23.118937857244,627.286795273787</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6C9B6EA32F6437DBD2855">
+			<name>107</name>
+			<Point>
+				<coordinates>-45.99716131151401,-23.118912834529,627.205030326164</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6D39C4435E4437DBD2855">
+			<name>108</name>
+			<Point>
+				<coordinates>-45.997180383935,-23.118897856422,627.284981989665</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6EC29C6AAF2437DBD2855">
+			<name>109</name>
+			<Point>
+				<coordinates>-45.997201425081,-23.118914431055,627.323829098037</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6F5A23EC04A437DBD2855">
+			<name>110</name>
+			<Point>
+				<coordinates>-45.997219547269,-23.118888182135,627.374272295637</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="70B3809EAF5437DBD2855">
+			<name>111</name>
+			<Point>
+				<coordinates>-45.99719681097499,-23.11887400714,627.336902801311</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7165FF3B9B7437DBD2855">
+			<name>112</name>
+			<Point>
+				<coordinates>-45.99725328475401,-23.118807439674,627.433586929357</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="728AF6EFE5E437DBD2855">
+			<name>113</name>
+			<Point>
+				<coordinates>-45.99733034055801,-23.118717746265,627.482567488848</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="736801C3608437DBD2855">
+			<name>114</name>
+			<Point>
+				<coordinates>-45.99746840154,-23.118622338978,627.760140583461</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7448EA92DAE437DBD2855">
+			<name>115</name>
+			<Point>
+				<coordinates>-45.997616511582,-23.118559374039,628.174188431879</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="758A1B7048B437DBD2855">
+			<name>116</name>
+			<Point>
+				<coordinates>-45.997749092437,-23.118519873316,628.682266283339</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="767DD0458DB437DBD2855">
+			<name>117</name>
+			<Point>
+				<coordinates>-45.99784059243401,-23.118466370464,629.246864600079</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="77B7C46D0DF437DBD2855">
+			<name>118</name>
+			<Point>
+				<coordinates>-45.99806605350701,-23.118256650225,631.536980183306</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="787F097E405437DBD2855">
+			<name>119</name>
+			<Point>
+				<coordinates>-45.998181291212,-23.11812680414,632.482567879409</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="795095E4A46437DBD2855">
+			<name>120</name>
+			<Point>
+				<coordinates>-45.99821608354,-23.118097436368,632.571557324723</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7AB984CB14B437DBD2855">
+			<name>121</name>
+			<Point>
+				<coordinates>-45.99825074280201,-23.118085000466,632.631736579565</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7BCAEE86C87437DBD2855">
+			<name>122</name>
+			<Point>
+				<coordinates>-45.998282653988,-23.118082504355,632.65417118319</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7CD6EDD0928437DBD2855">
+			<name>123</name>
+			<Point>
+				<coordinates>-45.998322581076,-23.118092335174,632.777158794031</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7DE049A32FF437DBD2855">
+			<name>124</name>
+			<Point>
+				<coordinates>-45.998543994808,-23.118198048689,633.2631871724479</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7E568422453437DBD2855">
+			<name>125</name>
+			<Point>
+				<coordinates>-45.998666677767,-23.118246179542,633.9233782670429</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="7F3D4356784437DBD2855">
+			<name>126</name>
+			<Point>
+				<coordinates>-45.998700204226,-23.118256162629,634.1288888658</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8073CF51055437DBD2855">
+			<name>127</name>
+			<Point>
+				<coordinates>-45.99873473504,-23.118255537595,634.270895935769</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="81E8C1B4965437DBD2855">
+			<name>128</name>
+			<Point>
+				<coordinates>-45.99878281018599,-23.118237474143,634.342473751813</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="82E5B36DE91437DBD2855">
+			<name>129</name>
+			<Point>
+				<coordinates>-45.99882912261599,-23.11819769209499,634.538191012409</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="83C8F0B67C7437DBD2855">
+			<name>130</name>
+			<Point>
+				<coordinates>-45.998926133988,-23.118056596094,636.0215248550339</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="84AA74257E3437DBD2855">
+			<name>131</name>
+			<Point>
+				<coordinates>-45.998996568383,-23.117978945054,637.432180671269</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8515FD1483C437DBD2855">
+			<name>132</name>
+			<Point>
+				<coordinates>-45.999071714189,-23.117908611914,639.16068969554</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="86BF93D90FF437DBD2855">
+			<name>133</name>
+			<Point>
+				<coordinates>-45.999134189255,-23.117848271266,640.452323471023</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="87BB9531CA0437DBD2855">
+			<name>134</name>
+			<Point>
+				<coordinates>-45.99917216057499,-23.117803678673,641.151356876063</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="886F7F6004A437DBD2855">
+			<name>135</name>
+			<Point>
+				<coordinates>-45.999198354086,-23.117764057566,641.574333890753</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8978430A21D437DBD2855">
+			<name>136</name>
+			<Point>
+				<coordinates>-45.999223101483,-23.117721507425,641.983488531806</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8A94E8A667D437DBD2855">
+			<name>137</name>
+			<Point>
+				<coordinates>-45.99924072438899,-23.11767274858,642.257922971574</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8BE716580CC437DBD2855">
+			<name>138</name>
+			<Point>
+				<coordinates>-45.999258449764,-23.117589426335,642.39216720812</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8CDB8A60244437DBD2855">
+			<name>139</name>
+			<Point>
+				<coordinates>-45.999246691853,-23.117588633837,642.403325832883</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8D2C3A6EDB3437DBD2855">
+			<name>140</name>
+			<Point>
+				<coordinates>-45.999269249243,-23.117592309126,642.426689478634</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8ED0D452C40437DBD2855">
+			<name>141</name>
+			<Point>
+				<coordinates>-45.999259382848,-23.117467268114,642.989833249905</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8F4CE397BE3437DBD2855">
+			<name>142</name>
+			<Point>
+				<coordinates>-45.999236953553,-23.117146991665,646.142510150326</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="90623760DE7437DBD2855">
+			<name>143</name>
+			<Point>
+				<coordinates>-45.999228936988,-23.116877097819,648.9959057473869</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9159F1880ED437DBD2855">
+			<name>144</name>
+			<Point>
+				<coordinates>-45.99946274989,-23.116353827896,656.11774373249</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="92E1738F8A0437DBD2855">
+			<name>145</name>
+			<Point>
+				<coordinates>-45.999438276665,-23.116311063917,656.132971088252</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="93182079775437DBD2855">
+			<name>146</name>
+			<Point>
+				<coordinates>-45.999501986668,-23.116284010848,656.992496104636</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="94B6885B86F437DBD2855">
+			<name>147</name>
+			<Point>
+				<coordinates>-45.99956463247499,-23.116290402463,657.867647116817</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="957CDDA492E437DBD2855">
+			<name>148</name>
+			<Point>
+				<coordinates>-45.999536305163,-23.116331387708,657.76782004083</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="964278E50B2437DBD2855">
+			<name>149</name>
+			<Point>
+				<coordinates>-45.99950700909,-23.1163373259,657.019809132452</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="97BF7E876A8437DBD2855">
+			<name>150</name>
+			<Point>
+				<coordinates>-45.99948994990899,-23.116315072178,656.836238603834</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="98CBBE7D35B437DBD2855">
+			<name>151</name>
+			<Point>
+				<coordinates>-45.999533942191,-23.116306873952,657.590143751367</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="99DDF3DA14F437DBD2855">
+			<name>152</name>
+			<Point>
+				<coordinates>-45.99956854761899,-23.11632595248,658.4425930109829</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9AE18DD0B0B437DBD2855">
+			<name>153</name>
+			<Point>
+				<coordinates>-45.999626006175,-23.116395319181,660.403133046045</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9BF27A487B9437DBD2855">
+			<name>154</name>
+			<Point>
+				<coordinates>-45.999813454678,-23.116580643453,665.592675086427</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9C9AE51AEFA437DBD2855">
+			<name>155</name>
+			<Point>
+				<coordinates>-45.99985028429099,-23.116628186906,666.698497313522</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9D644BC44F9437DBD2855">
+			<name>156</name>
+			<Point>
+				<coordinates>-45.999879183717,-23.116683454409,667.8210747229559</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9EDF1640476437DBD2855">
+			<name>157</name>
+			<Point>
+				<coordinates>-45.999912183579,-23.116758882077,668.7797599289989</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9F1C9B5CF04437DBD2855">
+			<name>158</name>
+			<Point>
+				<coordinates>-45.99995333574599,-23.116860467422,669.584658819001</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A0E1A8FFBF4437DBD2855">
+			<name>159</name>
+			<Point>
+				<coordinates>-45.999969960416,-23.117055385599,671.9848057671149</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A109C21E8C6437DBD2855">
+			<name>160</name>
+			<Point>
+				<coordinates>-46.000006839338,-23.117212407535,673.834318557763</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A2237B2AD4F437DBD2855">
+			<name>161</name>
+			<Point>
+				<coordinates>-46.000024142255,-23.117645113523,680.4790736766649</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A35CF5B6BCC437DBD2855">
+			<name>162</name>
+			<Point>
+				<coordinates>-46.00003360822799,-23.11770165333,681.279273149683</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A4EA22267DA437DBD2855">
+			<name>163</name>
+			<Point>
+				<coordinates>-46.00004820872699,-23.117746443188,681.810559722195</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A5C425B1409437DBD2855">
+			<name>164</name>
+			<Point>
+				<coordinates>-46.000078590285,-23.117781349336,682.457562823311</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A6FA3DF1F8C437DBD2855">
+			<name>165</name>
+			<Point>
+				<coordinates>-46.000116428053,-23.117792361288,683.082361487747</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A7D282117E2437DBD2855">
+			<name>166</name>
+			<Point>
+				<coordinates>-46.000153008907,-23.117788350064,683.716948769722</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A8BD3E540AC437DBD2855">
+			<name>167</name>
+			<Point>
+				<coordinates>-46.0001798524,-23.117764048737,684.601865362283</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A966656FCF8437DBD2855">
+			<name>168</name>
+			<Point>
+				<coordinates>-46.000262487885,-23.117626999876,688.942208177778</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="AA19024A07E437DBD2855">
+			<name>169</name>
+			<Point>
+				<coordinates>-46.000330425562,-23.117485823799,692.0592302270389</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="AB00205AD27437DBD2855">
+			<name>170</name>
+			<Point>
+				<coordinates>-46.000364215058,-23.117354177134,693.7685566905579</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="ACD5D98DD12437DBD2855">
+			<name>171</name>
+			<Point>
+				<coordinates>-46.000385318803,-23.117204390013,694.781334754912</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="ADE68AE8ABB437DBD2855">
+			<name>172</name>
+			<Point>
+				<coordinates>-46.000392065476,-23.11705101214,696.513037513821</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="AEDB9F05831437DBD2855">
+			<name>173</name>
+			<Point>
+				<coordinates>-46.000392893856,-23.116918667504,697.677506687604</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="AF3E4A312D1437DBD2855">
+			<name>174</name>
+			<Point>
+				<coordinates>-46.000396693563,-23.116840769133,698.530041861829</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B068E57E113437DBD2855">
+			<name>175</name>
+			<Point>
+				<coordinates>-46.00044289647,-23.116699547807,700.178928285509</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B1F1559A34F437DBD2855">
+			<name>176</name>
+			<Point>
+				<coordinates>-46.00044585027301,-23.116633573696,701.048353039705</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B219E0DA8EB437DBD2855">
+			<name>177</name>
+			<Point>
+				<coordinates>-46.00043162629001,-23.116541047055,702.611119900619</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B379339A404437DBD2855">
+			<name>178</name>
+			<Point>
+				<coordinates>-46.000420508967,-23.116432340963,704.502190313803</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B431230CFB1437DBD2855">
+			<name>179</name>
+			<Point>
+				<coordinates>-46.000411638856,-23.116369437286,705.699537164484</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B5B849602E6437DBD2855">
+			<name>180</name>
+			<Point>
+				<coordinates>-46.000384273939,-23.116288023977,707.321901797216</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B667DD019F9437DBD2855">
+			<name>181</name>
+			<Point>
+				<coordinates>-46.00036498619599,-23.116208593815,708.42296335759</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B74CA17E994437DBD2855">
+			<name>182</name>
+			<Point>
+				<coordinates>-46.000359207362,-23.116141850196,709.184209838097</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B892E0EA945437DBD2855">
+			<name>183</name>
+			<Point>
+				<coordinates>-46.000358883849,-23.116003271493,710.396851528046</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B96EC0FC84D437DBD2855">
+			<name>184</name>
+			<Point>
+				<coordinates>-46.00037107244599,-23.115903987121,711.415694387738</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BA4201DB031437DBD2855">
+			<name>185</name>
+			<Point>
+				<coordinates>-46.000397349801,-23.115766653249,713.133798350932</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BB89D19F807437DBD2855">
+			<name>186</name>
+			<Point>
+				<coordinates>-46.00040960422499,-23.115681801877,714.377995867245</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BC95142052A437DBD2855">
+			<name>187</name>
+			<Point>
+				<coordinates>-46.000434260735,-23.115589560245,715.410803548938</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BD3752FD2AC437DBD2855">
+			<name>188</name>
+			<Point>
+				<coordinates>-46.000458142166,-23.115533615318,715.905337544155</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BE7F144467B437DBD2855">
+			<name>189</name>
+			<Point>
+				<coordinates>-46.00049743525501,-23.115456343341,716.632365038746</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="BF9E1CA5E2B437DBD2855">
+			<name>190</name>
+			<Point>
+				<coordinates>-45.999273515678,-23.11631727308099,655.928705583467</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C085969BA27437DBD2855">
+			<name>191</name>
+			<Point>
+				<coordinates>-45.999237161056,-23.116277099542,656.158156126764</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C198D20D7C9437DBD2855">
+			<name>192</name>
+			<Point>
+				<coordinates>-45.999190218675,-23.116245040877,656.158412422529</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C2F5DA848A6437DBD2855">
+			<name>193</name>
+			<Point>
+				<coordinates>-45.999124157099,-23.116229030238,656.219138170628</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C33A4ADA601437DBD2855">
+			<name>194</name>
+			<Point>
+				<coordinates>-45.999026715214,-23.116278038772,656.479351788237</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C402217A7F9437DBD2855">
+			<name>195</name>
+			<Point>
+				<coordinates>-45.998955686081,-23.11632625473,656.4852468541629</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C5441582B1A437DBD2855">
+			<name>196</name>
+			<Point>
+				<coordinates>-45.99887436478,-23.116357634614,656.61250466478</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C6B6D93A79B437DBD2855">
+			<name>197</name>
+			<Point>
+				<coordinates>-45.998786360783,-23.116382983551,657.2551528044149</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C77DD00E5AC437DBD2855">
+			<name>198</name>
+			<Point>
+				<coordinates>-45.998697016158,-23.116392834052,658.181701454021</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C80906B0F24437DBD2855">
+			<name>199</name>
+			<Point>
+				<coordinates>-45.99860485864101,-23.116397732689,658.530450029214</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C93A0DA78B8437DBD2855">
+			<name>200</name>
+			<Point>
+				<coordinates>-45.998513258995,-23.116416815817,658.9082771226759</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CA392057D42437DBD2855">
+			<name>201</name>
+			<Point>
+				<coordinates>-45.998436954871,-23.116441712971,659.492543640303</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CBDF27932E4437DBD2855">
+			<name>202</name>
+			<Point>
+				<coordinates>-45.998362112398,-23.116474013939,660.7774838417549</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CCA6DEA61CF437DBD2855">
+			<name>203</name>
+			<Point>
+				<coordinates>-45.998240551712,-23.11652141243,662.7354461189479</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CDE5BF8DEC0437DBD2855">
+			<name>204</name>
+			<Point>
+				<coordinates>-45.99815684036899,-23.116569741491,664.037166702828</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CE3F63D6C43437DBD2855">
+			<name>205</name>
+			<Point>
+				<coordinates>-45.998052267302,-23.116667268204,665.67224072172</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="CF5E0F7298E437DBD2855">
+			<name>206</name>
+			<Point>
+				<coordinates>-45.99797331278,-23.116783732223,667.924190930584</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D0F68B7AE96437DBD2855">
+			<name>207</name>
+			<Point>
+				<coordinates>-45.997957315368,-23.116858696807,669.490108119805</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D1802777450437DBD2855">
+			<name>208</name>
+			<Point>
+				<coordinates>-45.997923336598,-23.116847023355,669.293821901639</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D23DF20E29E437DBD2855">
+			<name>209</name>
+			<Point>
+				<coordinates>-45.99793734640301,-23.116952863196,668.938664454695</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D35EF060AE9437DBD2855">
+			<name>210</name>
+			<Point>
+				<coordinates>-45.997905116715,-23.117068660288,668.0603626677949</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D4BEED67498437DBD2855">
+			<name>211</name>
+			<Point>
+				<coordinates>-45.997880440744,-23.117180963253,667.495020103217</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D5F0B14409E437DBD2855">
+			<name>212</name>
+			<Point>
+				<coordinates>-45.99786500920401,-23.117242698394,667.2608960938389</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D6418464A95437DBD2855">
+			<name>213</name>
+			<Point>
+				<coordinates>-45.99788567320199,-23.117260255929,667.155835374588</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D722E76FCCA437DBD2855">
+			<name>214</name>
+			<Point>
+				<coordinates>-45.997835939385,-23.117254937369,667.1288384864749</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D8AC80CB99A437DBD2855">
+			<name>215</name>
+			<Point>
+				<coordinates>-45.997810825402,-23.117270132077,667.1299768786499</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D9B84AC234A437DBD2855">
+			<name>216</name>
+			<Point>
+				<coordinates>-45.997798492084,-23.117359566577,666.8988518707019</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DACD1F531C7437DBD2855">
+			<name>217</name>
+			<Point>
+				<coordinates>-45.99783374306701,-23.117363077782,666.822002158258</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DBFD1427485437DBD2855">
+			<name>218</name>
+			<Point>
+				<coordinates>-45.997870072353,-23.117367665851,666.703794878914</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DCFC550970E437DBD2855">
+			<name>219</name>
+			<Point>
+				<coordinates>-45.997864064782,-23.117463803452,666.590608854174</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DDECF2DA072437DBD2855">
+			<name>220</name>
+			<Point>
+				<coordinates>-45.997818888397,-23.117456908613,666.6133996551609</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DE430310CFF437DBD2855">
+			<name>221</name>
+			<Point>
+				<coordinates>-45.997785992025,-23.117451755702,666.599752337532</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="DFDA903969A437DBD2855">
+			<name>222</name>
+			<Point>
+				<coordinates>-45.997767950506,-23.117536535234,666.509811365848</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E08089C68A6437DBD2855">
+			<name>223</name>
+			<Point>
+				<coordinates>-45.997796828967,-23.11754189031999,666.4168796167839</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E143C22B008437DBD2855">
+			<name>224</name>
+			<Point>
+				<coordinates>-45.99784434367301,-23.117560688823,666.102924967909</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E248422C616437DBD2855">
+			<name>225</name>
+			<Point>
+				<coordinates>-45.997863626128,-23.116926876778,671.4898455128</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E3987495DC3437DBD2855">
+			<name>226</name>
+			<Point>
+				<coordinates>-45.99777180438,-23.117025889274,673.975840531495</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E4BE2E9B579437DBD2855">
+			<name>227</name>
+			<Point>
+				<coordinates>-45.997696219035,-23.117109321404,676.2600421228</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E532BD3872E437DBD2855">
+			<name>228</name>
+			<Point>
+				<coordinates>-45.99762229396699,-23.117188097271,678.048789756603</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E6151A8C1F5437DBD2855">
+			<name>229</name>
+			<Point>
+				<coordinates>-45.99753144963901,-23.11726697897,680.3380564380669</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E7D280DB7DF437DBD2855">
+			<name>230</name>
+			<Point>
+				<coordinates>-45.997452325822,-23.117331773839,681.861787491309</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E8D37436F0B437DBD2855">
+			<name>231</name>
+			<Point>
+				<coordinates>-45.99735313487,-23.117398853188,682.79382965241</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E9A0B662161437DBD2855">
+			<name>232</name>
+			<Point>
+				<coordinates>-45.99726863077199,-23.117441866592,683.43704088613</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="EA38246C682437DBD2855">
+			<name>233</name>
+			<Point>
+				<coordinates>-45.99764221477299,-23.11934354417,626.640785008101</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="EB6896ECFA7437DBD2855">
+			<name>234</name>
+			<Point>
+				<coordinates>-45.997627473482,-23.119383739586,626.692838103874</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="ECCFD204825437DBD2855">
+			<name>235</name>
+			<Point>
+				<coordinates>-45.99755090207601,-23.119360437731,626.64946552868</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="ED72419A5E1437DBD2855">
+			<name>236</name>
+			<Point>
+				<coordinates>-45.99756900690199,-23.119320594613,626.53306792154</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="EE6B597AFED437DBD2855">
+			<name>237</name>
+			<Point>
+				<coordinates>-45.997508784306,-23.119297525423,626.499744195855</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="EF2D9FA8A4F437DBD2855">
+			<name>238</name>
+			<Point>
+				<coordinates>-45.99748664303701,-23.119335852589,626.683784042849</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F066399AF56437DBD2855">
+			<name>239</name>
+			<Point>
+				<coordinates>-45.997422459074,-23.119309194348,626.692275554305</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F1503DDFF8F437DBD2855">
+			<name>240</name>
+			<Point>
+				<coordinates>-45.99744357834399,-23.119269729041,626.601565881996</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F231EB9A57F437DBD2855">
+			<name>241</name>
+			<Point>
+				<coordinates>-45.997374326791,-23.119230166763,626.5569069417099</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F3573A63018437DBD2855">
+			<name>242</name>
+			<Point>
+				<coordinates>-45.997344945877,-23.11926472752,626.788089747904</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F458977D422437DBD2855">
+			<name>243</name>
+			<Point>
+				<coordinates>-45.997273319849,-23.119214468776,626.776455399013</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F5A3F4C27ED437DBD2855">
+			<name>244</name>
+			<Point>
+				<coordinates>-45.99730348689999,-23.119182703954,626.6011933091939</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F6254550C7F437DBD2855">
+			<name>245</name>
+			<Point>
+				<coordinates>-45.99724237253,-23.119126151041,626.5131362596439</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F7D4C83D6D2437DBD2855">
+			<name>246</name>
+			<Point>
+				<coordinates>-45.997207302427,-23.119153149397,626.73962957914</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F842096C574437DBD2855">
+			<name>247</name>
+			<Point>
+				<coordinates>-45.997134883042,-23.119075174722,626.633201529635</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="F9AC365D1CB437DBD2855">
+			<name>248</name>
+			<Point>
+				<coordinates>-45.997178787907,-23.119045814054,626.6359851810989</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="0B49213212437DBD2856">
+			<name>249</name>
+			<Point>
+				<coordinates>-45.997132160531,-23.118985716295,626.7711026718749</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="16BC910266437DBD2856">
+			<name>250</name>
+			<Point>
+				<coordinates>-45.99708502667,-23.119014455267,626.578711489579</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="2F5C7D6F89437DBD2856">
+			<name>251</name>
+			<Point>
+				<coordinates>-45.997015043238,-23.118942748843,626.616449062145</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="3363AFDE33437DBD2856">
+			<name>252</name>
+			<Point>
+				<coordinates>-45.997053555799,-23.118903454038,626.776130183963</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="49053D7155437DBD2856">
+			<name>253</name>
+			<Point>
+				<coordinates>-45.996979106159,-23.118840934786,626.77573641426</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="5F97B8BDDC437DBD2856">
+			<name>254</name>
+			<Point>
+				<coordinates>-45.996941069156,-23.118878371795,626.4697889437809</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="6F9765918B437DBD2856">
+			<name>255</name>
+			<Point>
+				<coordinates>-45.996863398873,-23.118823219161,626.610474921195</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="71CEC3128E437DBD2856">
+			<name>256</name>
+			<Point>
+				<coordinates>-45.99689285441,-23.118783015384,626.878720140448</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="8CECBC9CCB437DBD2856">
+			<name>257</name>
+			<Point>
+				<coordinates>-45.996784853787,-23.118712971108,626.852423094577</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="9FE25F35CC437DBD2856">
+			<name>258</name>
+			<Point>
+				<coordinates>-45.996748878539,-23.11875228153099,626.719708762495</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="A432ED5BC9437DBD2856">
+			<name>259</name>
+			<Point>
+				<coordinates>-45.99662650955199,-23.118676692944,626.926404680489</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="B002FD9B9D437DBD2856">
+			<name>260</name>
+			<Point>
+				<coordinates>-45.99665970299199,-23.118634231406,627.012208639076</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="C3EDF70CAA437DBD2856">
+			<name>261</name>
+			<Point>
+				<coordinates>-45.99921939298699,-23.116814274144,650.0396380251179</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="D4356DCA66437DBD2856">
+			<name>262</name>
+			<Point>
+				<coordinates>-45.99922203936099,-23.116723127382,651.465977282627</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="E269C95B84437DBD2856">
+			<name>263</name>
+			<Point>
+				<coordinates>-45.99927819754199,-23.116665824292,652.709599735579</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="FE348044EF437DBD2856">
+			<name>264</name>
+			<Point>
+				<coordinates>-45.999360837091,-23.116646312145,654.491583509734</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="10C296803B4437DBD2856">
+			<name>265</name>
+			<Point>
+				<coordinates>-45.999439072939,-23.116649890372,655.94932012762</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="119D67A558D437DBD2856">
+			<name>266</name>
+			<Point>
+				<coordinates>-45.999486551028,-23.116695784824,656.657693255125</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="12416D8A613437DBD2856">
+			<name>267</name>
+			<Point>
+				<coordinates>-45.999518646483,-23.116741000591,656.914122157162</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="130585BDF0C437DBD2856">
+			<name>268</name>
+			<Point>
+				<coordinates>-45.99926346012801,-23.116620493001,652.990307001761</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="14CEA50CB47437DBD2856">
+			<name>269</name>
+			<Point>
+				<coordinates>-45.999234372782,-23.116677554552,652.048449713169</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="155EE3A6FC4437DBD2856">
+			<name>270</name>
+			<Point>
+				<coordinates>-45.99929305118899,-23.116549273064,653.9753996584479</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="162C1CF6D0E437DBD2856">
+			<name>271</name>
+			<Point>
+				<coordinates>-45.999339120143,-23.116466013494,655.550871729283</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="17984D44B3F437DBD2856">
+			<name>272</name>
+			<Point>
+				<coordinates>-45.999396463936,-23.116385392012,655.88358266688</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="18ECA3638C1437DBD2856">
+			<name>273</name>
+			<Point>
+				<coordinates>-46.00012540314301,-23.115102677469,685.071408650398</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="19C68D21F2C437DBD2856">
+			<name>Base_02</name>
+			<Point>
+				<coordinates>-46.00047530587499,-23.11693987433,700.581502940839</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="1A8966F2FFC437DBD2856">
+			<name>Base_03</name>
+			<Point>
+				<coordinates>-46.000575756981,-23.115622601268,724.5479438252499</coordinates>
+			</Point>
+		</Placemark>
+	</Folder>
+	<Folder id="1BE74138480437DBD2856">
+		<name>Lines</name>
+	</Folder>
+</Document>
+</kml>

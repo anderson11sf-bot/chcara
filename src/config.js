@@ -134,7 +134,8 @@ export const propriedades = {
   botaoMapa: 'VER LOCALIZAÇÃO NO GOOGLE MAPS',
   mapsLink: 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA',
   botaoEarth: 'VER NO GOOGLE EARTH 3D',
-  earthLink: 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
+  kmlUrl: '/geo/20250121_Geo_Aderbal.kml',
+  earthLink: 'https://earth.google.com/web/@-23.117500,-45.998780,662a,1050d,35y,0h,45t,0r',
   escassezDestaque: 'Só temos 5 propriedades com casa pronta',
   destaquesComerciais: [
     {
@@ -427,7 +428,8 @@ export const localizacao = {
   botaoTexto: 'VER LOCALIZAÇÃO NO GOOGLE MAPS',
   mapsLink: 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA',
   botaoEarth: 'VER NO GOOGLE EARTH 3D',
-  earthLink: 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r'
+  kmlUrl: '/geo/20250121_Geo_Aderbal.kml',
+  earthLink: 'https://earth.google.com/web/@-23.117500,-45.998780,662a,1050d,35y,0h,45t,0r'
 };
 
 /* ---------------------------------------------------------------------------

@@ -335,9 +335,8 @@ export function montarPropriedades() {
 
     const btnEarth = criar('a', {
       classe: 'btn-mapa-interativo btn-pdf btn-pdf--vidro',
-      href: P.earthLink || 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
-      target: '_blank',
-      rel: 'noopener noreferrer'
+      href: P.kmlUrl || '/geo/20250121_Geo_Aderbal.kml',
+      'data-earth-kml': '1'
     });
     btnEarth.innerHTML = `<span>${P.botaoEarth || 'VER NO GOOGLE EARTH 3D'}</span> <span class="btn-pdf__seta" aria-hidden="true">↗</span>`;
     barraAcaoMapa.appendChild(btnEarth);
@@ -1100,9 +1099,8 @@ export function montarLocalizacao() {
 
   const btnEarthLoc = criar('a', {
     classe: 'btn-pdf btn-pdf--vidro',
-    href: L.earthLink || 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
-    target: '_blank',
-    rel: 'noopener noreferrer'
+    href: L.kmlUrl || '/geo/20250121_Geo_Aderbal.kml',
+    'data-earth-kml': '1'
   });
   btnEarthLoc.innerHTML = `<span>${L.botaoEarth || 'VER NO GOOGLE EARTH 3D'}</span> <span class="btn-pdf__seta" aria-hidden="true">↗</span>`;
   acoesLoc.appendChild(btnEarthLoc);

@@ -23,6 +23,11 @@ ServerSignature Off
   </IfModule>
 </FilesMatch>
 
+# Tipo MIME oficial para arquivo KML do Google Earth
+<IfModule mod_mime.c>
+  AddType application/vnd.google-earth.kml+xml .kml
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 month"
