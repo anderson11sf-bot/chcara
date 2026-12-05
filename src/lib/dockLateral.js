@@ -1,11 +1,13 @@
 /* ============================================================================
  * dockLateral.js — BOTÃO FLUTUANTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
  * ----------------------------------------------------------------------------
- * - Pulso suave contínuo para chamar atenção sem atrapalhar.
+ * - Pulso suave contínuo para chamar atenção na Hero.
  * - Arrastável para qualquer ponto da tela (mouse e toque), com posição salva.
- * - 1 clique/toque abre a lista com os 11 atalhos (apenas o selecionado fica azul).
- * - 2 cliques/toques seguidos recolhem para um micro-ícone (e 2 cliques/toques
- *   restauram o botão "Guia do Paraíso").
+ * - 1 clique/toque abre a lista completa (apenas o item selecionado fica azul).
+ * - Ao escolher um item da lista, o menu fecha e recolhe para uma bolinha.
+ * - 2 cliques/toques seguidos no botão recolhem para a bolinha (ou restauram).
+ * - Ao apertar na bolinha de novo, abre o menu completo; ao subir até a Hero,
+ *   volta automaticamente para o botão escrito "Guia do Paraíso".
  * ==========================================================================*/
 
 import config from '../config.js';
@@ -16,7 +18,6 @@ import { montarLinkWhatsApp } from './whatsapp.js';
 import { clamp, lerStorage, gravarStorage } from './utils.js';
 
 const CHAVE_POSICAO = 'pd-guia-pos-v1';
-const CHAVE_MINIMIZADO = 'pd-guia-min-v1';
 const LIMIAR_ARRASTE = 6;
 const MARGEM = 10;
 const JANELA_DUPLO_TOQUE_MS = 320;
@@ -68,7 +69,7 @@ function aplicarPosicao(x, y) {
 
 function manterDentroDaTela() {
   if (!dockEl || !pos) return;
-  const w = dockEl.offsetWidth || 130;
+  const w = dockEl.offsetWidth || (minimizado ? 36 : 130);
   const h = dockEl.offsetHeight || 36;
   const maxX = Math.max(MARGEM, window.innerWidth - w - MARGEM);
   const maxY = Math.max(MARGEM, window.innerHeight - h - MARGEM);
@@ -85,7 +86,6 @@ function garantirPainelVisivelNaTela() {
   const pH = painelEl.offsetHeight || 420;
   const rect = dockEl.getBoundingClientRect();
 
-  // Se estiver na metade direita, alinha à direita para não cortar fora da viewport
   let targetLeft = rect.left;
   if (targetLeft + pW > vw - MARGEM) {
     targetLeft = Math.max(MARGEM, vw - pW - MARGEM);
@@ -109,16 +109,18 @@ function aplicarMinimizado(valor) {
   if (gatilhoEl) {
     gatilhoEl.setAttribute(
       'aria-label',
-      minimizado ? 'Toque duas vezes para restaurar Guia do Paraíso' : 'Guia do Paraíso — toque para abrir ou toque 2x para minimizar'
+      minimizado
+        ? 'Abrir Guia do Paraíso'
+        : 'Guia do Paraíso — toque para abrir ou toque 2x para recolher'
     );
   }
-  gravarStorage(CHAVE_MINIMIZADO, minimizado);
   if (pos) manterDentroDaTela();
 }
 
 function abrirMenu() {
   if (!dockEl || !painelEl || aberto) return;
   aberto = true;
+  if (minimizado) aplicarMinimizado(false);
   dockEl.classList.add('dock-lateral--aberto');
   painelEl.hidden = false;
   gatilhoEl?.setAttribute('aria-expanded', 'true');
@@ -150,7 +152,6 @@ export function iniciarDockLateral() {
   dockEl.className = 'dock-lateral';
   dockEl.setAttribute('aria-label', 'Guia do Paraíso');
 
-  // Botão horizontal compacto móvel
   gatilhoEl = document.createElement('button');
   gatilhoEl.type = 'button';
   gatilhoEl.id = 'dock-lateral-gatilho';
@@ -160,7 +161,7 @@ export function iniciarDockLateral() {
 
   const icGatilho = document.createElement('span');
   icGatilho.className = 'dock-lateral__gatilho-icone';
-  icGatilho.innerHTML = icone('globo', { tamanho: 15 });
+  icGatilho.innerHTML = icone('globo', { tamanho: 16 });
 
   const txtGatilho = document.createElement('span');
   txtGatilho.className = 'dock-lateral__gatilho-texto';
@@ -170,7 +171,6 @@ export function iniciarDockLateral() {
   gatilhoEl.appendChild(txtGatilho);
   dockEl.appendChild(gatilhoEl);
 
-  // Painel completo
   painelEl = document.createElement('nav');
   painelEl.id = 'dock-lateral-painel';
   painelEl.className = 'dock-lateral__painel';
@@ -226,6 +226,8 @@ export function iniciarDockLateral() {
     a.addEventListener('click', (ev) => {
       definirSelecionado(item.id);
       fecharMenu();
+      // Ao escolher uma opção da lista, recolhe automaticamente para a bolinha
+      aplicarMinimizado(true);
 
       if (item.externo) return;
 
@@ -247,13 +249,7 @@ export function iniciarDockLateral() {
   dockEl.appendChild(painelEl);
   document.body.appendChild(dockEl);
 
-  // Restaura estado minimizado e posição salva
-  const minSalvo = lerStorage(CHAVE_MINIMIZADO, false);
-  if (minSalvo === true) {
-    aplicarMinimizado(true);
-  } else {
-    aplicarMinimizado(false);
-  }
+  aplicarMinimizado(false);
 
   const salva = lerStorage(CHAVE_POSICAO, null);
   if (salva && typeof salva.x === 'number' && typeof salva.y === 'number') {
@@ -261,7 +257,7 @@ export function iniciarDockLateral() {
     manterDentroDaTela();
   }
 
-  // Arraste livre para qualquer ponto da tela (Pointer Events)
+  // Arraste livre para qualquer ponto da tela
   let arrastando = false;
   let moveu = false;
   let ponteiroId = null;
@@ -289,7 +285,7 @@ export function iniciarDockLateral() {
     moveu = true;
     dockEl.classList.add('arrastando');
 
-    const w = dockEl.offsetWidth || 130;
+    const w = dockEl.offsetWidth || (minimizado ? 36 : 130);
     const h = dockEl.offsetHeight || 36;
     const nx = clamp(ev.clientX - offset.x, MARGEM, Math.max(MARGEM, window.innerWidth - w - MARGEM));
     const ny = clamp(ev.clientY - offset.y, MARGEM, Math.max(MARGEM, window.innerHeight - h - MARGEM));
@@ -314,7 +310,7 @@ export function iniciarDockLateral() {
     else if (pos) manterDentroDaTela();
   }, { passive: true });
 
-  // Clique simples (abre/fecha menu) vs Toque/clique duplo (minimiza para micro-ícone e restaura)
+  // 1 toque: abre o menu (inclusive na bolinha). 2 toques seguidos: recolhe p/ bolinha / restaura.
   let ultimoToque = 0;
   gatilhoEl.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -327,19 +323,18 @@ export function iniciarDockLateral() {
     const agora = Date.now();
     if (agora - ultimoToque <= JANELA_DUPLO_TOQUE_MS) {
       ultimoToque = 0;
+      const vaiMinimizar = !minimizado;
       fecharMenu();
-      aplicarMinimizado(!minimizado);
+      aplicarMinimizado(vaiMinimizar);
       return;
     }
     ultimoToque = agora;
 
-    if (minimizado) {
-      // No modo minimizado, 1 toque mostra um leve pulso visual; 2 toques restauram o botão completo
-      return;
+    if (aberto) {
+      fecharMenu();
+    } else {
+      abrirMenu();
     }
-
-    if (aberto) fecharMenu();
-    else abrirMenu();
   });
 
   btnFechar.addEventListener('click', (ev) => {
@@ -358,6 +353,23 @@ export function iniciarDockLateral() {
       fecharMenu();
     }
   });
+
+  // Se o visitante subir de volta até a Hero, volta a exibir o texto "Guia do Paraíso"
+  const heroEl = document.getElementById('hero');
+  if (heroEl && 'IntersectionObserver' in window) {
+    let saiuDaHero = false;
+    const obsHero = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          saiuDaHero = true;
+        } else if (saiuDaHero && !aberto && minimizado) {
+          saiuDaHero = false;
+          aplicarMinimizado(false);
+        }
+      }
+    }, { threshold: 0.45 });
+    obsHero.observe(heroEl);
+  }
 
   // ScrollSpy: acende em azul apenas a seção visível atualmente
   if ('IntersectionObserver' in window) {

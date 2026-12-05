@@ -87,18 +87,24 @@
   transition: max-width 0.2s ease, opacity 0.18s ease;
 }
 
-/* Estado minimizado (toque duplo fecha o título/pílula e deixa só um micro-ícone) */
+/* Estado minimizado: bolinha compacta com apenas o ícone, sem texto */
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
-  padding: 7px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   gap: 0;
-  background: rgba(4, 25, 31, 0.42);
-  border-color: rgba(212, 163, 89, 0.30);
+  border-radius: 50%;
+  justify-content: center;
+  background: rgba(4, 25, 31, 0.50);
+  border-color: rgba(212, 163, 89, 0.36);
   animation: none;
-  opacity: 0.68;
+  opacity: 0.78;
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho:hover {
   opacity: 1;
+  background: rgba(4, 25, 31, 0.85);
+  border-color: rgba(236, 200, 128, 0.8);
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-texto {
@@ -246,7 +252,9 @@
   }
 
   .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
-    padding: 6px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
   }
 }
 
