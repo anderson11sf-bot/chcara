@@ -1,12 +1,13 @@
 /* ============================================================================
- * lightbox.js — VISUALIZADOR EM TELA CHEIA PARA TODAS AS IMAGENS DO SITE
+ * lightbox.js — VISUALIZADOR EM TELA CHEIA PARA TODAS AS MÍDIAS DO SITE
  * ----------------------------------------------------------------------------
- * Permite clicar/tocar em qualquer imagem de conteúdo (inclusive aquelas com
- * sobreposição de gradiente ou legenda) para abri-la inteira (object-fit: contain).
+ * Permite clicar/tocar em qualquer imagem de conteúdo ou item da galeria ticker
+ * (inclusive com gradiente ou legenda sobreposta) para abri-lo inteiro na tela.
  * ==========================================================================*/
 
 let modalEl = null;
 let imgEl = null;
+let videoEl = null;
 let legendaEl = null;
 let iniciado = false;
 
@@ -29,7 +30,7 @@ function criarModal() {
   modalEl.className = 'lightbox-modal';
   modalEl.setAttribute('role', 'dialog');
   modalEl.setAttribute('aria-modal', 'true');
-  modalEl.setAttribute('aria-label', 'Visualização da imagem');
+  modalEl.setAttribute('aria-label', 'Visualização da mídia');
   modalEl.hidden = true;
 
   const conteudo = document.createElement('div');
@@ -44,12 +45,22 @@ function criarModal() {
   imgEl = document.createElement('img');
   imgEl.className = 'lightbox-modal__img';
   imgEl.alt = '';
+  imgEl.hidden = true;
+
+  videoEl = document.createElement('video');
+  videoEl.className = 'lightbox-modal__video';
+  videoEl.controls = true;
+  videoEl.playsInline = true;
+  videoEl.muted = true;
+  videoEl.loop = true;
+  videoEl.hidden = true;
 
   legendaEl = document.createElement('p');
   legendaEl.className = 'lightbox-modal__legenda';
 
   conteudo.appendChild(btnFechar);
   conteudo.appendChild(imgEl);
+  conteudo.appendChild(videoEl);
   conteudo.appendChild(legendaEl);
   modalEl.appendChild(conteudo);
   document.body.appendChild(modalEl);
@@ -73,18 +84,46 @@ function criarModal() {
 export function abrirLightbox(src, alt = '') {
   if (!src) return;
   criarModal();
+  videoEl.pause();
+  videoEl.removeAttribute('src');
+  videoEl.hidden = true;
+
   imgEl.src = src;
   imgEl.alt = alt || 'Imagem ampliada';
+  imgEl.hidden = false;
+
   legendaEl.textContent = alt || '';
   legendaEl.hidden = !alt;
   modalEl.hidden = false;
   document.documentElement.classList.add('lightbox-aberto');
 }
 
+export function abrirLightboxVideo(src, poster = '', legenda = '') {
+  if (!src) return;
+  criarModal();
+  imgEl.removeAttribute('src');
+  imgEl.hidden = true;
+
+  videoEl.src = src;
+  if (poster) videoEl.poster = poster;
+  else videoEl.removeAttribute('poster');
+  videoEl.hidden = false;
+
+  legendaEl.textContent = legenda || '';
+  legendaEl.hidden = !legenda;
+  modalEl.hidden = false;
+  document.documentElement.classList.add('lightbox-aberto');
+  videoEl.play().catch(() => {});
+}
+
 export function fecharLightbox() {
   if (!modalEl || modalEl.hidden) return;
   modalEl.hidden = true;
   imgEl.removeAttribute('src');
+  imgEl.hidden = true;
+  videoEl.pause();
+  videoEl.removeAttribute('src');
+  videoEl.hidden = true;
   document.documentElement.classList.remove('lightbox-aberto');
 }
 
@@ -110,8 +149,31 @@ export function iniciarLightbox() {
   iniciado = true;
 
   document.addEventListener('click', (e) => {
-    if (e.target.closest('.lightbox-modal, a, button, video')) return;
+    if (e.target.closest('.lightbox-modal, a, button')) return;
 
+    // 1. Itens da galeria em movimento (ticker de #possibilidades)
+    const tickerItem = e.target.closest('.ticker-video-item');
+    if (tickerItem) {
+      const vid = tickerItem.querySelector('video');
+      const vSrc = vid?.currentSrc || vid?.getAttribute('src');
+      const poster = vid?.getAttribute('poster') || '';
+      const legenda = tickerItem.querySelector('.ticker-video-legenda')?.textContent?.trim() || '';
+      if (vSrc) {
+        e.preventDefault();
+        abrirLightboxVideo(vSrc, poster, legenda);
+        return;
+      }
+      if (poster) {
+        e.preventDefault();
+        abrirLightbox(poster, legenda);
+        return;
+      }
+    }
+
+    // Demais vídeos de player normal não interceptam o clique de play/pause
+    if (e.target.closest('video')) return;
+
+    // 2. Qualquer imagem de conteúdo
     let imgAlvo = e.target.closest('img');
     if (ehImagemIgnorada(imgAlvo)) {
       imgAlvo = null;

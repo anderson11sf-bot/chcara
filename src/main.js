@@ -66,12 +66,12 @@ function aplicarTextos() {
  * ------------------------------------------------------------------------ */
 
 function ligarCtasInternos() {
-  const ctaSecundario = document.getElementById('hero-cta-secundario');
-  if (!ctaSecundario) return;
-
-  ctaSecundario.addEventListener('click', (ev) => {
-    const alvo = ctaSecundario.getAttribute('href') || '';
-    if (alvo.startsWith('#') && document.querySelector(alvo)) {
+  document.addEventListener('click', (ev) => {
+    if (ev.defaultPrevented) return;
+    const link = ev.target.closest('a[href^="#"]');
+    if (!link) return;
+    const alvo = link.getAttribute('href') || '';
+    if (alvo.length > 1 && document.querySelector(alvo)) {
       ev.preventDefault();
       irPara(alvo, -20);
     }

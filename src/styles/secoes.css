@@ -1880,8 +1880,10 @@
   animation: ticker-loop 35s linear infinite;
 }
 
-.ticker-videos-container:hover .ticker-videos-faixa {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .ticker-videos-container:hover .ticker-videos-faixa {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes ticker-loop {
@@ -1898,6 +1900,7 @@
   border: 1px solid rgba(212, 163, 89, 0.35);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
   background: #021114;
+  cursor: zoom-in;
 }
 
 @media (min-width: 768px) {
@@ -2859,7 +2862,8 @@ html.lightbox-aberto body {
   gap: 12px;
 }
 
-.lightbox-modal__img {
+.lightbox-modal__img,
+.lightbox-modal__video {
   max-width: 94vw;
   max-height: 82vh;
   width: auto;
@@ -2868,6 +2872,11 @@ html.lightbox-aberto body {
   border-radius: 12px;
   border: 1px solid rgba(212, 163, 89, 0.35);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-modal__img[hidden],
+.lightbox-modal__video[hidden] {
+  display: none;
 }
 
 .lightbox-modal__fechar {

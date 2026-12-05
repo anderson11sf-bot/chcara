@@ -200,7 +200,12 @@ export function montarEfeitoParaiso() {
   }
 
   painel.appendChild(criar('hr', { classe: 'divisor-lago' }));
-  painel.appendChild(botaoPDF('vsl', P.ctaTexto || 'Explorar os Lotes →', 'dourado'));
+  const btnExplorar = criar('a', {
+    classe: 'btn-pdf btn-pdf--dourado secao__cta',
+    href: '#possibilidades'
+  });
+  btnExplorar.innerHTML = `<span>${P.ctaTexto || 'Explorar as Propriedades →'}</span> <span class="btn-pdf__seta" aria-hidden="true">&gt;</span>`;
+  painel.appendChild(btnExplorar);
 
   secao.replaceChildren(painel);
   secao.hidden = false;
