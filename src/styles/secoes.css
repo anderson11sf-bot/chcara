@@ -350,10 +350,21 @@
   width: 100%;
   padding: 16px 20px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   align-items: center;
   justify-content: center;
   background: rgba(2, 16, 20, 0.95);
   border-top: 1px solid rgba(114, 196, 156, 0.3);
+}
+
+.localizacao-acoes-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
 }
 
 .faixa-comercial-referencia {
@@ -2911,4 +2922,47 @@ html.lightbox-aberto body {
   color: #ECC880;
   text-align: center;
   max-width: 720px;
+}
+
+/* Abas Agendar Visita / Pré-Cadastro de Reserva no formulário */
+.form-modo-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(2, 17, 20, 0.78);
+  border: 1px solid rgba(212, 163, 89, 0.28);
+  margin: 0 auto 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.form-modo-tab {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: transparent;
+  color: rgba(244, 234, 218, 0.78);
+  font-family: var(--fonte-rotulos, 'Quicksand', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.form-modo-tab.ativo {
+  background: linear-gradient(135deg, #d4a359, #b8843b);
+  color: #04191f;
+}
+
+.form-precadastro-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-precadastro-extras[hidden] {
+  display: none;
 }

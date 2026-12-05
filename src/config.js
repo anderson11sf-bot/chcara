@@ -29,9 +29,14 @@ export const whatsapp = {
     aquisicao: 'Olá! Quero entender as condições de documentação, financiamento direto com a incorporadora e permuta.',
     localizacao: 'Olá! Quero confirmar a rota e localização no Google Maps para agendar uma visita.',
     contato: 'Olá! Gostaria de confirmar um horário para visitar o Paraíso das Águas e conhecer as 5 propriedades com casa pronta.',
-    formVIP: 'Olá! Preenchi o formulário no site e quero agendar minha visita ao Paraíso das Águas (R$ 485 mil*).'
+    formVIP: 'Olá! Preenchi o formulário no site e quero agendar minha visita ao Paraíso das Águas (R$ 485 mil*).',
+    faleConosco: 'Olá! Estava navegando pelo site do Paraíso das Águas e gostaria de falar com a equipe de atendimento.'
   },
   incluirUtm: true
+};
+
+export const redes = {
+  instagram: 'https://www.instagram.com/paraisodasaguas_sjc/'
 };
 
 /* ---------------------------------------------------------------------------
@@ -128,6 +133,8 @@ export const propriedades = {
   mapaVideoFundo: '/media/video/mapa-drone-bg.mp4',
   botaoMapa: 'VER LOCALIZAÇÃO NO GOOGLE MAPS',
   mapsLink: 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA',
+  botaoEarth: 'VER NO GOOGLE EARTH 3D',
+  earthLink: 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
   escassezDestaque: 'Só temos 5 propriedades com casa pronta',
   destaquesComerciais: [
     {
@@ -406,7 +413,9 @@ export const localizacao = {
     { valor: '10 min', destino: 'Comércios e Serviços', icone: 'loja' }
   ],
   botaoTexto: 'VER LOCALIZAÇÃO NO GOOGLE MAPS',
-  mapsLink: 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA'
+  mapsLink: 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA',
+  botaoEarth: 'VER NO GOOGLE EARTH 3D',
+  earthLink: 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r'
 };
 
 /* ---------------------------------------------------------------------------
@@ -452,6 +461,9 @@ export const contato = {
     titulo: 'AGENDE SUA VISITA EXCLUSIVA',
     subtitulo: 'Só temos 5 propriedades com casa pronta a partir de R$ 485 mil*',
     botaoAgendar: 'AGENDAR VISITA ↗',
+    tituloPreCadastro: 'PRÉ-CADASTRO DE RESERVA',
+    subtituloPreCadastro: 'Garanta prioridade de atendimento para uma das 5 casas prontas (a partir de 20.000 m² • R$ 485 mil*).',
+    botaoPreCadastro: 'ENVIAR PRÉ-CADASTRO NO WHATSAPP ↗',
     botaoWhatsApp: 'FALE CONOSCO NO WHATSAPP >'
   }
 };
@@ -472,6 +484,7 @@ export const tracking = {
 
 export default {
   whatsapp,
+  redes,
   scroll,
   hero,
   sessao2,

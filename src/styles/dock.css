@@ -1,0 +1,157 @@
+/* ============================================================================
+ * dock.css — MENU FLUTUANTE TRANSPARENTE NA LATERAL ESQUERDA
+ * ----------------------------------------------------------------------------
+ * Compacto por padrão (só os ícones sutis e transparentes na borda esquerda).
+ * Revela os textos completos ao passar o dedo (touch-glide / deslize lateral)
+ * no celular ou passar o mouse no computador.
+ * ==========================================================================*/
+
+.dock-lateral {
+  position: fixed;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 48;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 5px 4px;
+  border-radius: 16px;
+  background: rgba(4, 25, 31, 0.28);
+  border: 1px solid rgba(212, 163, 89, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dock-lateral__item {
+  display: inline-flex;
+  align-items: center;
+  height: 29px;
+  min-width: 29px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(4, 25, 31, 0.34);
+  border: 1px solid rgba(212, 163, 89, 0.18);
+  color: #ECC880;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-sizing: border-box;
+  max-width: 240px;
+}
+
+.dock-lateral__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #ECC880;
+}
+
+.dock-lateral__icone svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dock-lateral__rotulo {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--fonte-texto, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #F4EADA;
+  margin-left: 0;
+  transition: max-width 0.24s ease, opacity 0.18s ease, margin-left 0.2s ease;
+  pointer-events: none;
+}
+
+/* Destaque sutil no item de Instagram / WhatsApp / Earth sem perder transparência */
+.dock-lateral__item--destaque {
+  border-color: rgba(111, 227, 210, 0.32);
+  color: #6fe3d2;
+}
+
+.dock-lateral__item--destaque .dock-lateral__icone {
+  color: #6fe3d2;
+}
+
+/* Expansão individual (toque deslizante no celular ou hover no desktop) */
+.dock-lateral__item.ativo-touch {
+  background: rgba(4, 25, 31, 0.88);
+  border-color: rgba(212, 163, 89, 0.65);
+  transform: translateX(3px);
+}
+
+.dock-lateral__item.ativo-touch .dock-lateral__rotulo {
+  max-width: 190px;
+  opacity: 1;
+  margin-left: 7px;
+  padding-right: 4px;
+}
+
+/* Expansão total ao deslizar para a direita no celular */
+.dock-lateral.dock-lateral--aberto {
+  background: rgba(4, 25, 31, 0.78);
+  border-color: rgba(212, 163, 89, 0.42);
+  padding: 6px 8px 6px 5px;
+}
+
+.dock-lateral.dock-lateral--aberto .dock-lateral__item {
+  background: rgba(6, 33, 39, 0.78);
+  border-color: rgba(212, 163, 89, 0.30);
+}
+
+.dock-lateral.dock-lateral--aberto .dock-lateral__rotulo {
+  max-width: 190px;
+  opacity: 1;
+  margin-left: 8px;
+  padding-right: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-lateral {
+    left: 10px;
+    gap: 5px;
+    padding: 6px 5px;
+  }
+
+  .dock-lateral__item {
+    height: 32px;
+    min-width: 32px;
+    padding: 0 7px;
+  }
+
+  .dock-lateral__item:hover {
+    background: rgba(4, 25, 31, 0.90);
+    border-color: rgba(212, 163, 89, 0.65);
+    transform: translateX(3px);
+  }
+
+  .dock-lateral__item:hover .dock-lateral__rotulo {
+    max-width: 190px;
+    opacity: 1;
+    margin-left: 8px;
+    padding-right: 4px;
+  }
+}
+
+@media (max-height: 620px) {
+  .dock-lateral {
+    gap: 3px;
+    padding: 4px 3px;
+  }
+  .dock-lateral__item {
+    height: 25px;
+    min-width: 25px;
+    padding: 0 4px;
+  }
+}

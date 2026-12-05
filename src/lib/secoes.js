@@ -302,6 +302,16 @@ export function montarPropriedades() {
     });
     btnMapa.innerHTML = `<span>${P.botaoMapa || 'VER LOCALIZAÇÃO NO GOOGLE MAPS'}</span> <span class="btn-pdf__seta" aria-hidden="true">&gt;</span>`;
     barraAcaoMapa.appendChild(btnMapa);
+
+    const btnEarth = criar('a', {
+      classe: 'btn-mapa-interativo btn-pdf btn-pdf--vidro',
+      href: P.earthLink || 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
+      target: '_blank',
+      rel: 'noopener noreferrer'
+    });
+    btnEarth.innerHTML = `<span>${P.botaoEarth || 'VER NO GOOGLE EARTH 3D'}</span> <span class="btn-pdf__seta" aria-hidden="true">↗</span>`;
+    barraAcaoMapa.appendChild(btnEarth);
+
     mapaCaixa.appendChild(barraAcaoMapa);
 
     painel.appendChild(mapaCaixa);
@@ -953,7 +963,18 @@ export function montarLocalizacao() {
   painel.appendChild(gradeDist);
 
   painel.appendChild(criar('hr', { classe: 'divisor-lago' }));
-  painel.appendChild(botaoPDF('localizacao', L.botaoTexto || 'VER LOCALIZAÇÃO NO GOOGLE MAPS', 'dourado', L.mapsLink || 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA'));
+  const acoesLoc = criar('div', { classe: 'localizacao-acoes-barra' });
+  acoesLoc.appendChild(botaoPDF('localizacao', L.botaoTexto || 'VER LOCALIZAÇÃO NO GOOGLE MAPS', 'dourado', L.mapsLink || 'https://maps.app.goo.gl/AztxJXPuLWaPUBSWA'));
+
+  const btnEarthLoc = criar('a', {
+    classe: 'btn-pdf btn-pdf--vidro',
+    href: L.earthLink || 'https://earth.google.com/web/search/Estr.+Ant%C3%B4nio+SA+Flor,+150,+S%C3%A3o+Jos%C3%A9+dos+Campos+-+SP/@-23.118919,-45.997138,650a,800d,35y,0h,45t,0r',
+    target: '_blank',
+    rel: 'noopener noreferrer'
+  });
+  btnEarthLoc.innerHTML = `<span>${L.botaoEarth || 'VER NO GOOGLE EARTH 3D'}</span> <span class="btn-pdf__seta" aria-hidden="true">↗</span>`;
+  acoesLoc.appendChild(btnEarthLoc);
+  painel.appendChild(acoesLoc);
 
   secao.replaceChildren(painel);
   secao.hidden = false;
@@ -1003,6 +1024,14 @@ export function montarAquisicao() {
 /* --------------------------------------------------------------------------
  * 12. CONTATO & AGENDE SUA VISITA (PÁGINA 11 DO PDF)
  * ------------------------------------------------------------------------ */
+let _alternarModoContato = null;
+
+export function ativarModoContato(modo = 'visita', { focar = false } = {}) {
+  if (typeof _alternarModoContato === 'function') {
+    _alternarModoContato(modo, { focar });
+  }
+}
+
 export function montarContato() {
   const secao = $('#contato');
   if (!secao) return null;
@@ -1016,16 +1045,40 @@ export function montarContato() {
     texto: C.subtitulo
   }));
 
-  // Card de Agendamento em Vidro Fosco (Página 11 do PDF)
-  const cardAgendamento = criar('div', { classe: 'card-agendamento-pdf' });
-  cardAgendamento.appendChild(criar('h3', {
+  // Card de Agendamento / Pré-Cadastro em Vidro Fosco
+  const cardAgendamento = criar('div', { classe: 'card-agendamento-pdf', id: 'card-contato-formulario' });
+
+  const tabsModo = criar('div', { classe: 'form-modo-tabs', role: 'tablist' });
+  const tabVisita = criar('button', {
+    classe: 'form-modo-tab ativo',
+    type: 'button',
+    role: 'tab',
+    'aria-selected': 'true',
+    'data-modo': 'visita',
+    texto: 'Agendar Visita'
+  });
+  const tabPreCadastro = criar('button', {
+    classe: 'form-modo-tab',
+    type: 'button',
+    role: 'tab',
+    'aria-selected': 'false',
+    'data-modo': 'precadastro',
+    texto: 'Pré-Cadastro de Reserva'
+  });
+  tabsModo.appendChild(tabVisita);
+  tabsModo.appendChild(tabPreCadastro);
+  cardAgendamento.appendChild(tabsModo);
+
+  const tituloForm = criar('h3', {
     classe: 'card-agendamento-pdf__titulo',
     texto: C.cardForm.titulo
-  }));
-  cardAgendamento.appendChild(criar('p', {
+  });
+  const subForm = criar('p', {
     classe: 'card-agendamento-pdf__sub',
     texto: C.cardForm.subtitulo
-  }));
+  });
+  cardAgendamento.appendChild(tituloForm);
+  cardAgendamento.appendChild(subForm);
 
   const form = criar('form', { classe: 'form-agendamento-pdf' });
 
@@ -1033,7 +1086,8 @@ export function montarContato() {
     classe: 'input-agendamento-pdf',
     type: 'text',
     name: 'nome',
-    placeholder: 'Nome',
+    placeholder: 'Seu nome completo',
+    maxlength: '120',
     required: ''
   });
   form.appendChild(inputNome);
@@ -1042,10 +1096,45 @@ export function montarContato() {
     classe: 'input-agendamento-pdf',
     type: 'tel',
     name: 'telefone',
-    placeholder: 'WhatsApp / Telefone',
+    placeholder: 'WhatsApp / Telefone com DDD',
+    maxlength: '30',
     required: ''
   });
   form.appendChild(inputTel);
+
+  // Campos adicionais exibidos no modo Pré-Cadastro de Reserva
+  const extrasPre = criar('div', { classe: 'form-precadastro-extras', hidden: '' });
+
+  const selectInteresse = criar('select', {
+    classe: 'input-agendamento-pdf',
+    name: 'interesse',
+    'aria-label': 'Tipo de interesse'
+  });
+  [
+    'Casa pronta + terreno a partir de 20.000 m²',
+    'Financiamento direto com o incorporador',
+    'Análise de permuta (imóvel ou veículo)',
+    'Aquisição à vista com condições especiais'
+  ].forEach((opTxt) => {
+    selectInteresse.appendChild(criar('option', { value: opTxt, texto: opTxt }));
+  });
+  extrasPre.appendChild(selectInteresse);
+
+  const selectPrazo = criar('select', {
+    classe: 'input-agendamento-pdf',
+    name: 'prazo',
+    'aria-label': 'Previsão de visita'
+  });
+  [
+    'Quero visitar ainda esta semana',
+    'Nos próximos 15 a 30 dias',
+    'Quero receber plantas e reservar prioridade'
+  ].forEach((opTxt) => {
+    selectPrazo.appendChild(criar('option', { value: opTxt, texto: opTxt }));
+  });
+  extrasPre.appendChild(selectPrazo);
+
+  form.appendChild(extrasPre);
 
   const btnAgendar = criar('button', {
     classe: 'btn-pdf btn-pdf--dourado btn-pdf--bloco',
@@ -1067,11 +1156,54 @@ export function montarContato() {
   `;
   form.appendChild(btnWA);
 
+  let modoAtual = 'visita';
+  function definirModo(modo, { focar = false } = {}) {
+    modoAtual = modo === 'precadastro' ? 'precadastro' : 'visita';
+    const ehPre = modoAtual === 'precadastro';
+
+    tabVisita.classList.toggle('ativo', !ehPre);
+    tabVisita.setAttribute('aria-selected', String(!ehPre));
+    tabPreCadastro.classList.toggle('ativo', ehPre);
+    tabPreCadastro.setAttribute('aria-selected', String(ehPre));
+
+    extrasPre.hidden = !ehPre;
+    tituloForm.textContent = ehPre
+      ? (C.cardForm.tituloPreCadastro || 'PRÉ-CADASTRO DE RESERVA')
+      : C.cardForm.titulo;
+    subForm.textContent = ehPre
+      ? (C.cardForm.subtituloPreCadastro || 'Garanta prioridade de atendimento para uma das 5 casas prontas (a partir de 20.000 m² • R$ 485 mil*).')
+      : C.cardForm.subtitulo;
+    btnAgendar.innerHTML = `<span>${ehPre ? (C.cardForm.botaoPreCadastro || 'ENVIAR PRÉ-CADASTRO NO WHATSAPP ↗') : C.cardForm.botaoAgendar}</span>`;
+
+    if (focar) {
+      setTimeout(() => inputNome.focus({ preventScroll: true }), 450);
+    }
+  }
+
+  _alternarModoContato = definirModo;
+  tabVisita.addEventListener('click', () => definirModo('visita'));
+  tabPreCadastro.addEventListener('click', () => definirModo('precadastro'));
+
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    const nomeVal = inputNome.value.trim();
+    const nomeVal = inputNome.value.trim() || 'Visitante';
     const telVal = inputTel.value.trim();
-    const msg = `Olá! Meu nome é ${nomeVal || 'Visitante'} (Telefone: ${telVal}). Gostaria de agendar uma visita ao Paraíso das Águas.`;
+
+    let msg;
+    if (modoAtual === 'precadastro') {
+      const interesseVal = selectInteresse.value;
+      const prazoVal = selectPrazo.value;
+      msg =
+        `Olá! Acabei de realizar meu PRÉ-CADASTRO DE RESERVA no site do Paraíso das Águas para garantir prioridade em uma das 5 propriedades exclusivas com casa pronta (a partir de 20.000 m² • a partir de R$ 485 mil*).\n\n` +
+        `• Nome: ${nomeVal}\n` +
+        `• WhatsApp/Telefone: ${telVal}\n` +
+        `• Interesse principal: ${interesseVal}\n` +
+        `• Previsão: ${prazoVal}\n\n` +
+        `Gostaria de receber os detalhes das unidades disponíveis, valores e condições de aquisição!`;
+    } else {
+      msg = `Olá! Meu nome é ${nomeVal} (Telefone: ${telVal}). Gostaria de agendar uma visita exclusiva ao Paraíso das Águas para conhecer as propriedades a partir de 20.000 m².`;
+    }
+
     const url = `https://wa.me/${config.whatsapp.numero}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   });
