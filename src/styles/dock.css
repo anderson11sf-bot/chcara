@@ -1,12 +1,12 @@
 /* ============================================================================
- * dock.css — BOTÃO FLUTUANTE TRANSPARENTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
+ * dock.css — BOTÃO FLUTUANTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
  * ----------------------------------------------------------------------------
- * - Estado normal: pílula horizontal compacta com pulso suave chamando atenção.
- * - Móvel: arrastável para qualquer ponto da tela (salva posição).
- * - Toque duplo no botão: recolhe para um micro-ícone discreto; toque duplo
- *   novamente restaura o botão "Guia do Paraíso".
- * - Estado aberto (1 clique/toque): lista completa das 11 opções; apenas o
- *   item selecionado/ativo acende em azul.
+ * - Entrada inicial: nasce como bolinha e abre suavemente para "Guia do Paraíso".
+ * - Ao descer na página ou escolher opção: fecha suavemente até virar bolinha.
+ * - Ao voltar para o topo (Hero): abre mostrando "Guia do Paraíso" e fecha
+ *   devagarzinho de volta para a bolinha.
+ * - Fechado em bolinha: a cada ~5s aleatórios dá duas abridinhas pela metade
+ *   como lembrete sutil de que pode ser tocado/arrastado.
  * ==========================================================================*/
 
 @keyframes guia-pulso-suave {
@@ -19,6 +19,75 @@
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 16px 3px rgba(212, 163, 89, 0.38);
     border-color: rgba(236, 200, 128, 0.85);
     opacity: 1;
+  }
+}
+
+@keyframes guia-duas-abridinhas {
+  0%, 100% {
+    max-width: 36px;
+    padding: 0 9px;
+    gap: 0;
+    border-radius: 50%;
+    border-color: rgba(212, 163, 89, 0.38);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  20% {
+    max-width: 96px;
+    padding: 0 11px;
+    gap: 6px;
+    border-radius: 999px;
+    border-color: rgba(236, 200, 128, 0.82);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42), 0 0 14px rgba(212, 163, 89, 0.36);
+  }
+  42% {
+    max-width: 36px;
+    padding: 0 9px;
+    gap: 0;
+    border-radius: 50%;
+    border-color: rgba(212, 163, 89, 0.40);
+  }
+  64% {
+    max-width: 96px;
+    padding: 0 11px;
+    gap: 6px;
+    border-radius: 999px;
+    border-color: rgba(236, 200, 128, 0.82);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42), 0 0 14px rgba(212, 163, 89, 0.36);
+  }
+  86% {
+    max-width: 36px;
+    padding: 0 9px;
+    gap: 0;
+    border-radius: 50%;
+    border-color: rgba(212, 163, 89, 0.38);
+  }
+}
+
+@keyframes guia-texto-espiadinha {
+  0%, 100% {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  20% {
+    max-width: 58px;
+    opacity: 0.92;
+    transform: translateX(0);
+  }
+  42% {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  64% {
+    max-width: 58px;
+    opacity: 0.92;
+    transform: translateX(0);
+  }
+  86% {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-6px);
   }
 }
 
@@ -38,7 +107,7 @@
   transform: none;
 }
 
-/* Botão principal fechado (horizontal compacto, transparente, móvel e com pulso suave) */
+/* Botão principal (móvel, transparente e com transição fluida equilibrada) */
 .dock-lateral__gatilho {
   pointer-events: auto;
   display: inline-flex;
@@ -64,10 +133,10 @@
   -webkit-user-select: none;
   animation: guia-pulso-suave 2.8s ease-in-out infinite;
   transition:
-    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    padding 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    gap 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.42s ease,
+    max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.48s ease,
     background 0.25s ease,
     border-color 0.25s ease,
     opacity 0.28s ease,
@@ -94,7 +163,7 @@
   height: 16px;
   color: #ECC880;
   flex-shrink: 0;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dock-lateral__gatilho-texto {
@@ -105,12 +174,22 @@
   white-space: nowrap;
   transform: translateX(0);
   transition:
-    max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s ease,
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    max-width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Estado minimizado: fecha suavemente virando uma bolinha compacta com apenas o ícone */
+/* Fecho lento ao retornar para a Hero (abre e fecha devagarzinho) */
+.dock-lateral.dock-lateral--fecho-lento .dock-lateral__gatilho,
+.dock-lateral.dock-lateral--fecho-lento .dock-lateral__gatilho-icone {
+  transition-duration: 0.9s;
+}
+
+.dock-lateral.dock-lateral--fecho-lento .dock-lateral__gatilho-texto {
+  transition-duration: 0.82s, 0.55s, 0.72s;
+}
+
+/* Estado minimizado: bolinha compacta com apenas o ícone */
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
   max-width: 36px;
   padding: 0 9px;
@@ -119,7 +198,7 @@
   background: rgba(4, 25, 31, 0.52);
   border-color: rgba(212, 163, 89, 0.38);
   animation: none;
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho:hover {
@@ -129,13 +208,23 @@
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-icone {
-  transform: rotate(-180deg) scale(1.05);
+  transform: rotate(-180deg) scale(1.04);
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-texto {
   max-width: 0;
   opacity: 0;
   transform: translateX(-8px);
+}
+
+/* Animação periódica (~5s): dá duas abridinhas pela metade e volta para bolinha */
+.dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho {
+  animation: guia-duas-abridinhas 1.7s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  opacity: 0.96;
+}
+
+.dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho-texto {
+  animation: guia-texto-espiadinha 1.7s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .dock-lateral.dock-lateral--aberto .dock-lateral__gatilho {
@@ -210,7 +299,6 @@
   gap: 4px;
 }
 
-/* Todos os itens começam neutros e transparentes — nenhum aceso fixo */
 .dock-lateral__item {
   display: flex;
   align-items: center;
@@ -286,7 +374,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dock-lateral__gatilho {
+  .dock-lateral__gatilho,
+  .dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho,
+  .dock-lateral.dock-lateral--minimizado.dock-lateral--espiando .dock-lateral__gatilho-texto {
     animation: none;
   }
 }

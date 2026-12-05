@@ -1,13 +1,11 @@
 /* ============================================================================
  * dockLateral.js — BOTÃO FLUTUANTE, MÓVEL E RETRÁTIL "GUIA DO PARAÍSO"
  * ----------------------------------------------------------------------------
- * - Pulso suave contínuo para chamar atenção na Hero.
- * - Arrastável para qualquer ponto da tela (mouse e toque), com posição salva.
- * - 1 clique/toque abre a lista completa (apenas o item selecionado fica azul).
- * - Ao escolher um item da lista, o menu fecha e recolhe para uma bolinha.
- * - 2 cliques/toques seguidos no botão recolhem para a bolinha (ou restauram).
- * - Ao apertar na bolinha de novo, abre o menu completo; ao subir até a Hero,
- *   volta automaticamente para o botão escrito "Guia do Paraíso".
+ * - Entrada inicial: nasce como bolinha e abre animando até "Guia do Paraíso".
+ * - Ao descer na página ou selecionar um atalho: fecha suavemente até bolinha.
+ * - Ao voltar para cima (Hero): abre mostrando "Guia do Paraíso", fecha de novo
+ *   devagarzinho até bolinha e continua fechado.
+ * - Quando em bolinha: a cada ~5s aleatórios dá duas abridinhas pela metade.
  * ==========================================================================*/
 
 import config from '../config.js';
@@ -29,6 +27,10 @@ let iniciado = false;
 let aberto = false;
 let minimizado = false;
 let pos = null;
+
+let timerEspiada = null;
+let timerFimEspiada = null;
+let timerFechoHero = null;
 
 function obterItensDock() {
   const earthUrl = config.propriedades?.earthLink || config.localizacao?.earthLink;
@@ -55,6 +57,28 @@ function definirSelecionado(itemId) {
   painelEl.querySelectorAll('.dock-lateral__item').forEach((el) => {
     el.classList.toggle('selecionado', el.dataset.dockId === itemId);
   });
+}
+
+function cancelarEspiada() {
+  if (timerEspiada) { clearTimeout(timerEspiada); timerEspiada = null; }
+  if (timerFimEspiada) { clearTimeout(timerFimEspiada); timerFimEspiada = null; }
+  dockEl?.classList.remove('dock-lateral--espiando');
+}
+
+function agendarProximaEspiada() {
+  cancelarEspiada();
+  if (!minimizado || aberto || document.hidden) return;
+
+  // Intervalo aleatório em torno de ~5 segundos (4,8s a 6,4s)
+  const atraso = 4800 + Math.round(Math.random() * 1600);
+  timerEspiada = setTimeout(() => {
+    if (!minimizado || aberto || document.hidden) return;
+    dockEl?.classList.add('dock-lateral--espiando');
+    timerFimEspiada = setTimeout(() => {
+      dockEl?.classList.remove('dock-lateral--espiando');
+      agendarProximaEspiada();
+    }, 1750);
+  }, atraso);
 }
 
 function aplicarPosicao(x, y) {
@@ -103,9 +127,12 @@ function garantirPainelVisivelNaTela() {
   dockEl.style.top = `${Math.round(targetTop)}px`;
 }
 
-function aplicarMinimizado(valor) {
+function aplicarMinimizado(valor, { lento = false } = {}) {
   minimizado = Boolean(valor);
+  if (timerFechoHero) { clearTimeout(timerFechoHero); timerFechoHero = null; }
+  dockEl?.classList.toggle('dock-lateral--fecho-lento', Boolean(lento));
   dockEl?.classList.toggle('dock-lateral--minimizado', minimizado);
+
   if (gatilhoEl) {
     gatilhoEl.setAttribute(
       'aria-label',
@@ -114,12 +141,21 @@ function aplicarMinimizado(valor) {
         : 'Guia do Paraíso — toque para abrir ou toque 2x para recolher'
     );
   }
+
+  if (minimizado) {
+    agendarProximaEspiada();
+  } else {
+    cancelarEspiada();
+  }
+
   if (pos) manterDentroDaTela();
 }
 
 function abrirMenu() {
   if (!dockEl || !painelEl || aberto) return;
   aberto = true;
+  cancelarEspiada();
+  if (timerFechoHero) { clearTimeout(timerFechoHero); timerFechoHero = null; }
   if (minimizado) aplicarMinimizado(false);
   dockEl.classList.add('dock-lateral--aberto');
   painelEl.hidden = false;
@@ -149,8 +185,9 @@ export function iniciarDockLateral() {
 
   dockEl = document.createElement('aside');
   dockEl.id = 'dock-lateral';
-  dockEl.className = 'dock-lateral';
+  dockEl.className = 'dock-lateral dock-lateral--minimizado';
   dockEl.setAttribute('aria-label', 'Guia do Paraíso');
+  minimizado = true;
 
   gatilhoEl = document.createElement('button');
   gatilhoEl.type = 'button';
@@ -226,8 +263,8 @@ export function iniciarDockLateral() {
     a.addEventListener('click', (ev) => {
       definirSelecionado(item.id);
       fecharMenu();
-      // Pequeno intervalo para exibir o botão fechando em transição suave até a bolinha
-      setTimeout(() => aplicarMinimizado(true), 60);
+      // Mostra a animação do botão "Guia do Paraíso" fechando até virar bolinha
+      setTimeout(() => aplicarMinimizado(true), 70);
 
       if (item.externo) return;
 
@@ -249,13 +286,20 @@ export function iniciarDockLateral() {
   dockEl.appendChild(painelEl);
   document.body.appendChild(dockEl);
 
-  aplicarMinimizado(false);
-
   const salva = lerStorage(CHAVE_POSICAO, null);
   if (salva && typeof salva.x === 'number' && typeof salva.y === 'number') {
     aplicarPosicao(salva.x, salva.y);
     manterDentroDaTela();
   }
+
+  // Animação de entrada: acabou de entrar na página, mostra ele abrindo até "Guia do Paraíso"
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      if (!aberto && window.scrollY < window.innerHeight * 0.55) {
+        aplicarMinimizado(false);
+      }
+    }, 280);
+  });
 
   // Arraste livre para qualquer ponto da tela
   let arrastando = false;
@@ -268,6 +312,7 @@ export function iniciarDockLateral() {
     if (ev.button !== undefined && ev.button !== 0) return;
     ponteiroId = ev.pointerId;
     try { gatilhoEl.setPointerCapture?.(ev.pointerId); } catch {}
+    cancelarEspiada();
 
     const rect = dockEl.getBoundingClientRect();
     offset = { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
@@ -301,6 +346,7 @@ export function iniciarDockLateral() {
     if (moveu && pos) {
       gravarStorage(CHAVE_POSICAO, pos);
     }
+    if (minimizado) agendarProximaEspiada();
   };
   window.addEventListener('pointerup', finalizarArraste);
   window.addEventListener('pointercancel', finalizarArraste);
@@ -310,7 +356,7 @@ export function iniciarDockLateral() {
     else if (pos) manterDentroDaTela();
   }, { passive: true });
 
-  // 1 toque: abre o menu (inclusive na bolinha). 2 toques seguidos: recolhe p/ bolinha / restaura.
+  // 1 toque: abre o menu. 2 toques seguidos: recolhe p/ bolinha / restaura.
   let ultimoToque = 0;
   gatilhoEl.addEventListener('click', (ev) => {
     ev.stopPropagation();
@@ -354,22 +400,44 @@ export function iniciarDockLateral() {
     }
   });
 
-  // Se o visitante subir de volta até a Hero, volta a exibir o texto "Guia do Paraíso"
-  const heroEl = document.getElementById('hero');
-  if (heroEl && 'IntersectionObserver' in window) {
-    let saiuDaHero = false;
-    const obsHero = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          saiuDaHero = true;
-        } else if (saiuDaHero && !aberto && minimizado) {
-          saiuDaHero = false;
-          aplicarMinimizado(false);
-        }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelarEspiada();
+    } else if (minimizado && !aberto) {
+      agendarProximaEspiada();
+    }
+  }, { passive: true });
+
+  // Ao descer muito: fecha p/ bolinha.
+  // Ao subir de volta à Hero: mostra abrindo e depois fecha devagarzinho, mantendo fechado em bolinha.
+  let jaDesceu = false;
+  let fechouAoDescer = false;
+
+  const verificarScrollGuia = () => {
+    const vh = window.innerHeight || 800;
+    const y = window.scrollY || window.pageYOffset || 0;
+
+    if (y > vh * 0.72) {
+      jaDesceu = true;
+      if (!aberto && !minimizado) {
+        fechouAoDescer = true;
+        aplicarMinimizado(true);
       }
-    }, { threshold: 0.45 });
-    obsHero.observe(heroEl);
-  }
+    } else if (jaDesceu && y < vh * 0.35) {
+      jaDesceu = false;
+      if (!aberto && (minimizado || fechouAoDescer)) {
+        fechouAoDescer = false;
+        aplicarMinimizado(false);
+        timerFechoHero = setTimeout(() => {
+          if (!aberto && (window.scrollY || 0) < vh * 0.5) {
+            aplicarMinimizado(true, { lento: true });
+          }
+        }, 1900);
+      }
+    }
+  };
+
+  window.addEventListener('scroll', verificarScrollGuia, { passive: true });
 
   // ScrollSpy: acende em azul apenas a seção visível atualmente
   if ('IntersectionObserver' in window) {
