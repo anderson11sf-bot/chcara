@@ -35,6 +35,7 @@ export class FrameLayer {
     this.onUpdate = opts.onUpdate || null;
     this.timelineRange = opts.timelineRange || null;
     this.transparentBg = opts.transparentBg || false;
+    this.deferLoad = Boolean(opts.deferLoad);
 
     this.ctx = null;
     this.totalFrames = this.manifest ? this.manifest.totalFrames : 100;
@@ -116,8 +117,8 @@ export class FrameLayer {
       this.draw();
     });
 
-    // Se for Porteira, Hero ou Global, inicia o pré-carregamento imediatamente
-    if (this.mode === 'global' || this.id === 'porteira' || this.id === 'hero') {
+    // Se for Porteira, Hero ou Global (sem deferLoad), inicia o pré-carregamento imediatamente
+    if (!this.deferLoad && (this.mode === 'global' || this.id === 'porteira' || this.id === 'hero')) {
       this.startInitialLoad();
     }
   }

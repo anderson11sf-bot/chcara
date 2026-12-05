@@ -9,7 +9,7 @@
 .secao-cenas {
   position: relative;
   width: 100%;
-  height: 125vh;
+  height: 142vh;
   margin: 0;
   padding: 0;
   z-index: 2;
@@ -143,7 +143,7 @@
 
 @media (max-width: 768px) {
   .secao-cenas {
-    height: 120vh;
+    height: 132vh;
   }
 
   .sessao2-tv-frame {

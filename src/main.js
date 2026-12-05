@@ -201,11 +201,17 @@ function arrancarInterno() {
         const scrollDist = secaoHeight - stableVh;
         if (scrollDist <= 0) return;
 
-        // Fora da seção: oculta e pausa vídeo
-        if (scrollY < secaoTop - vh || scrollY > secaoTop + secaoHeight) {
+        const delta = scrollY - secaoTop;
+        const entryStart = -0.35 * vh;
+        const exitEnd = scrollDist + 0.36 * vh;
+
+        // Fora do intervalo ativo da Seção 2: oculta e pausa vídeo
+        if (delta <= entryStart || delta >= exitEnd) {
           if (tvFrame.style.opacity !== '0') {
+            tvFrame._lastOpacity = '0.000';
+            tvFrame._lastScale = '0.580';
             tvFrame.style.opacity = '0';
-            tvFrame.style.transform = 'scale(0.35)';
+            tvFrame.style.transform = 'scale(0.58)';
           }
           if (tvVideo && !tvVideo.paused) {
             tvVideo.pause();
@@ -213,28 +219,33 @@ function arrancarInterno() {
           return;
         }
 
-        const rawP = (scrollY - secaoTop) / scrollDist;
-        const prog = Math.min(1, Math.max(0, rawP));
+        // Pré-aquece buffer do vídeo aéreo apenas quando o usuário já está descendo da Hero
+        if (tvVideo && tvVideo.preload === 'metadata' && delta > -0.45 * vh) {
+          tvVideo.preload = 'auto';
+        }
 
-        // Curva suave de entrada, exibição contínua e transição de saída da TV
-        let scale = 0.75;
-        let opacity = 0.5;
+        let scale = 1.0;
+        let opacity = 1.0;
+        const entryEnd = 0.18 * vh;
 
-        if (prog <= 0.15) {
-          // Fase 1: Emerge rapidamente sem arrasto longo
-          const p = prog / 0.15;
-          scale = 0.75 + p * 0.25;
-          opacity = 0.50 + p * 0.50;
-        } else if (prog <= 0.60) {
-          // Fase 2: Destaque pleno no centro, vídeo aéreo rodando
-          const p = (prog - 0.15) / 0.45;
-          scale = 1.00 + p * 0.05;
+        if (delta <= entryEnd) {
+          // Fase 1: Entrada progressiva (não entra brusco com um toque mínimo na Hero)
+          const raw = Math.min(1, Math.max(0, (delta - entryStart) / (entryEnd - entryStart)));
+          const smooth = raw * raw * (3 - 2 * raw);
+          scale = 0.58 + smooth * 0.42;
+          opacity = smooth;
+        } else if (delta <= scrollDist) {
+          // Fase 2: Destaque pleno no centro enquanto o vídeo aéreo roda
+          const holdSpan = Math.max(1, scrollDist - entryEnd);
+          const p = Math.min(1, Math.max(0, (delta - entryEnd) / holdSpan));
+          scale = 1.00 + p * 0.04;
           opacity = 1.0;
         } else {
-          // Fase 3: Transição suave e direta para Conheça o Paraíso
-          const p = (prog - 0.60) / 0.40;
-          scale = 1.05 + p * 0.04;
-          opacity = Math.max(0, 1.0 - p * 1.5);
+          // Fase 3: Desaparece suavemente enquanto a Seção 3 ("Conheça o Paraíso") já entra abaixo
+          const p = Math.min(1, Math.max(0, (delta - scrollDist) / (0.34 * vh)));
+          const smooth = p * p * (3 - 2 * p);
+          scale = 1.04 + smooth * 0.04;
+          opacity = Math.max(0, 1.0 - smooth);
         }
 
         const scaleStr = scale.toFixed(3);
@@ -251,7 +262,7 @@ function arrancarInterno() {
         if (tvVideo) {
           if (opacity > 0.10 && tvVideo.paused) {
             tvVideo.play().catch(() => {});
-          } else if (opacity <= 0.05 && !tvVideo.paused) {
+          } else if (opacity <= 0.04 && !tvVideo.paused) {
             tvVideo.pause();
           }
         }
@@ -259,17 +270,38 @@ function arrancarInterno() {
     }
 
     // 2. Layer Global (Modo GLOBAL PING-PONG com GLOBAL_PASS_VH = 450)
+    // deferLoad: true prioriza 100% da banda inicial para o vídeo da Hero
     const globalCanvas = document.getElementById('global-scroll-canvas');
     const globalLayer = new FrameLayer({
       id: 'global',
       mode: 'global',
       canvas: globalCanvas,
       globalPassVh: 450,
-      manifestEntry: FRAMES_MANIFEST.global
+      manifestEntry: FRAMES_MANIFEST.global,
+      deferLoad: true
     });
 
     scrollEngine.init();
     scrollEngine.addLayer(globalLayer);
+
+    const iniciarFramesGlobais = () => {
+      globalLayer.startInitialLoad();
+    };
+    const heroVideoEl = document.getElementById('hero-video');
+    if (heroVideoEl && heroVideoEl.readyState < 3) {
+      let disparado = false;
+      const disparar = () => {
+        if (disparado) return;
+        disparado = true;
+        iniciarFramesGlobais();
+      };
+      heroVideoEl.addEventListener('canplay', disparar, { once: true });
+      heroVideoEl.addEventListener('playing', disparar, { once: true });
+      window.addEventListener('scroll', disparar, { once: true, passive: true });
+      setTimeout(disparar, 900);
+    } else {
+      iniciarFramesGlobais();
+    }
   } catch (e) {
     console.error('[pd] scrollEngine:', e);
   }

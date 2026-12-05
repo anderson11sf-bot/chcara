@@ -23,6 +23,19 @@
   contain-intrinsic-size: auto 720px;
 }
 
+/* Reduz o vão entre a saída da TV (Seção 2) e a entrada de Conheça o Paraíso */
+#efeito-paraiso {
+  margin-top: -26vh;
+  padding-top: var(--e4);
+}
+
+@media (max-width: 768px) {
+  #efeito-paraiso {
+    margin-top: -22vh;
+    padding-top: var(--e3);
+  }
+}
+
 .painel {
   position: relative;
   width: 100%;
