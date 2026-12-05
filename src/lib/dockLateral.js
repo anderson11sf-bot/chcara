@@ -226,8 +226,8 @@ export function iniciarDockLateral() {
     a.addEventListener('click', (ev) => {
       definirSelecionado(item.id);
       fecharMenu();
-      // Ao escolher uma opção da lista, recolhe automaticamente para a bolinha
-      aplicarMinimizado(true);
+      // Pequeno intervalo para exibir o botão fechando em transição suave até a bolinha
+      setTimeout(() => aplicarMinimizado(true), 60);
 
       if (item.externo) return;
 
@@ -325,7 +325,7 @@ export function iniciarDockLateral() {
       ultimoToque = 0;
       const vaiMinimizar = !minimizado;
       fecharMenu();
-      aplicarMinimizado(vaiMinimizar);
+      setTimeout(() => aplicarMinimizado(vaiMinimizar), 30);
       return;
     }
     ultimoToque = agora;

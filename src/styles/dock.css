@@ -43,8 +43,11 @@
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 8px 13px;
+  height: 36px;
+  max-width: 190px;
+  padding: 0 13px;
   border-radius: 999px;
   background: rgba(4, 25, 31, 0.58);
   border: 1px solid rgba(212, 163, 89, 0.45);
@@ -54,12 +57,21 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  overflow: hidden;
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   animation: guia-pulso-suave 2.8s ease-in-out infinite;
-  transition: background 0.2s ease, border-color 0.2s ease, padding 0.2s ease, opacity 0.2s ease;
+  transition:
+    max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.42s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.28s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dock-lateral__gatilho:hover {
@@ -78,27 +90,36 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 16px;
+  height: 16px;
   color: #ECC880;
   flex-shrink: 0;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dock-lateral__gatilho-texto {
   display: inline-block;
-  transition: max-width 0.2s ease, opacity 0.18s ease;
+  max-width: 130px;
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(0);
+  transition:
+    max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Estado minimizado: bolinha compacta com apenas o ícone, sem texto */
+/* Estado minimizado: fecha suavemente virando uma bolinha compacta com apenas o ícone */
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
-  width: 36px;
-  height: 36px;
-  padding: 0;
+  max-width: 36px;
+  padding: 0 9px;
   gap: 0;
   border-radius: 50%;
-  justify-content: center;
-  background: rgba(4, 25, 31, 0.50);
-  border-color: rgba(212, 163, 89, 0.36);
+  background: rgba(4, 25, 31, 0.52);
+  border-color: rgba(212, 163, 89, 0.38);
   animation: none;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho:hover {
@@ -107,8 +128,14 @@
   border-color: rgba(236, 200, 128, 0.8);
 }
 
+.dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-icone {
+  transform: rotate(-180deg) scale(1.05);
+}
+
 .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho-texto {
-  display: none;
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-8px);
 }
 
 .dock-lateral.dock-lateral--aberto .dock-lateral__gatilho {
@@ -246,15 +273,15 @@
   }
 
   .dock-lateral__gatilho {
-    padding: 7px 11px;
+    height: 34px;
+    padding: 0 11px;
     font-size: 0.73rem;
     gap: 6px;
   }
 
   .dock-lateral.dock-lateral--minimizado .dock-lateral__gatilho {
-    width: 34px;
-    height: 34px;
-    padding: 0;
+    max-width: 34px;
+    padding: 0 8px;
   }
 }
 
