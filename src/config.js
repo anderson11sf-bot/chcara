@@ -340,8 +340,20 @@ export const saoJose = {
   video: {
     src: '/media/video/sao-jose-vertical.mp4',
     poster: '/media/img/sao-jose-vertical-poster.webp',
-    legenda: 'São José dos Campos & Represa Jaguari • Vídeo Vertical'
+    legenda: 'São José dos Campos • Vídeo Vertical'
   },
+  videosCiclo: [
+    {
+      src: '/media/video/sao-jose-vertical.mp4',
+      poster: '/media/img/sao-jose-vertical-poster.webp',
+      legenda: 'São José dos Campos • Vídeo Vertical'
+    },
+    {
+      src: '/media/video/represa-jaguari-vertical.mp4',
+      poster: '/media/img/represa-jaguari-vertical-poster.webp',
+      legenda: 'Represa Jaguari • 2 km do Paraíso'
+    }
+  ],
   textoApoio: 'O Paraíso das Águas reúne o melhor dos dois mundos: tranquilidade de um refúgio privativo cercado por natureza com asfalto até a porta, a apenas 2 km da Represa Jaguari — ponto privilegiado para lanchas, jetski e esportes náuticos — e a 20 minutos de São José dos Campos, cidade de referência internacional em qualidade de vida, saúde e tecnologia.',
   pilares: [
     {

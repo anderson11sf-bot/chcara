@@ -758,23 +758,32 @@ export function montarSaoJose() {
   // 2. Apresentação visual com vídeo vertical de SJC e destaques de mobilidade (PRESERVADA 100%)
   const gradeVertical = criar('div', { classe: 'grade-sjc-vertical' });
 
-  // Player vertical contínuo da Ponte Estaiada (autoplay quando visível, muted, loop, playsinline, SEM controles)
+  // Player vertical contínuo em ciclo: São José dos Campos <-> Represa Jaguari (muted, playsinline, SEM controles)
   const videoCaixa = criar('div', { classe: 'sjc-video-vertical-caixa' });
-  const videoMoldura = criar('div', { classe: 'video-moldura video-moldura--9-16' });
-  const videoEl = criar('video', {
-    classe: 'video-player video-player--autoplay video-player--sao-jose',
-    src: S.video.src,
-    poster: S.video.poster,
-    muted: '',
-    loop: '',
-    playsinline: '',
-    preload: 'none'
-  });
-  videoEl.muted = true;
-  videoMoldura.appendChild(videoEl);
+  const videoMoldura = criar('div', { classe: 'video-moldura video-moldura--9-16', id: 'sjc-video-moldura' });
+  const listaVideos = (Array.isArray(S.videosCiclo) && S.videosCiclo.length)
+    ? S.videosCiclo
+    : [S.video];
 
-  if (S.video.legenda) {
-    videoMoldura.appendChild(criar('span', { classe: 'video-legenda-tag', texto: S.video.legenda }));
+  listaVideos.forEach((vCfg, idx) => {
+    const vEl = criar('video', {
+      classe: `video-player video-player--sao-jose video-player--sao-jose-ciclo${idx === 0 ? ' ativo' : ''}`,
+      src: vCfg.src,
+      poster: vCfg.poster,
+      muted: '',
+      playsinline: '',
+      preload: idx === 0 ? 'metadata' : 'none',
+      'data-ciclo-idx': String(idx),
+      'data-ciclo-legenda': vCfg.legenda || ''
+    });
+    vEl.muted = true;
+    vEl.playsInline = true;
+    videoMoldura.appendChild(vEl);
+  });
+
+  const legendaInicial = listaVideos[0]?.legenda || S.video?.legenda;
+  if (legendaInicial) {
+    videoMoldura.appendChild(criar('span', { classe: 'video-legenda-tag', texto: legendaInicial }));
   }
   videoCaixa.appendChild(videoMoldura);
   gradeVertical.appendChild(videoCaixa);
@@ -807,8 +816,101 @@ export function montarSaoJose() {
   secao.hidden = false;
 
   iniciarCarrosselNoticias();
+  iniciarCicloVideosSaoJose();
 
   return secao;
+}
+
+/**
+ * Alterna em ciclo contínuo entre o vídeo vertical de São José dos Campos e o
+ * trecho da Represa Jaguari sempre que estiver visível na tela.
+ */
+export function iniciarCicloVideosSaoJose() {
+  const moldura = document.getElementById('sjc-video-moldura');
+  if (!moldura || moldura.dataset.cicloIniciado === '1') return;
+  moldura.dataset.cicloIniciado = '1';
+
+  const videos = Array.from(moldura.querySelectorAll('.video-player--sao-jose-ciclo'));
+  const legendaEl = moldura.querySelector('.video-legenda-tag');
+  if (videos.length === 0) return;
+
+  let indiceAtivo = 0;
+  let visivel = false;
+
+  const exibirEPlay = (idx) => {
+    indiceAtivo = idx % videos.length;
+    videos.forEach((v, i) => {
+      const ativo = i === indiceAtivo;
+      v.classList.toggle('ativo', ativo);
+      if (ativo) {
+        if (v.preload === 'none') v.preload = 'auto';
+        try { v.currentTime = 0; } catch {}
+        if (visivel && !document.hidden) {
+          v.play?.().catch(() => {});
+        }
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+
+    const proximo = videos[(indiceAtivo + 1) % videos.length];
+    if (proximo && proximo.preload === 'none') {
+      proximo.preload = 'auto';
+    }
+
+    if (legendaEl) {
+      const txt = videos[indiceAtivo].dataset.cicloLegenda;
+      if (txt) legendaEl.textContent = txt;
+    }
+  };
+
+  videos.forEach((v, idx) => {
+    v.muted = true;
+    v.playsInline = true;
+    v.removeAttribute('loop');
+
+    v.addEventListener('ended', () => {
+      if (videos.length > 1) {
+        exibirEPlay((idx + 1) % videos.length);
+      } else {
+        try { v.currentTime = 0; } catch {}
+        if (visivel && !document.hidden) v.play?.().catch(() => {});
+      }
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        visivel = entry.isIntersecting;
+        const atual = videos[indiceAtivo];
+        if (visivel && !document.hidden) {
+          if (atual) {
+            if (atual.preload === 'none') atual.preload = 'auto';
+            if (atual.paused) atual.play?.().catch(() => {});
+          }
+          const proximo = videos[(indiceAtivo + 1) % videos.length];
+          if (proximo && proximo.preload === 'none') proximo.preload = 'auto';
+        } else {
+          videos.forEach((v) => { if (!v.paused) v.pause(); });
+        }
+      }
+    }, { threshold: 0.25 });
+
+    obs.observe(moldura);
+  } else {
+    visivel = true;
+    exibirEPlay(0);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      videos.forEach((v) => { if (!v.paused) v.pause(); });
+    } else if (visivel) {
+      const atual = videos[indiceAtivo];
+      if (atual && atual.paused) atual.play?.().catch(() => {});
+    }
+  }, { passive: true });
 }
 
 /**

@@ -1219,6 +1219,27 @@
   pointer-events: none;
 }
 
+.video-moldura--9-16 .video-player--sao-jose-ciclo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.video-moldura--9-16 .video-player--sao-jose-ciclo.ativo {
+  opacity: 1;
+  z-index: 1;
+}
+
+.video-moldura--9-16 .video-legenda-tag {
+  z-index: 2;
+}
+
 /* ---------- Sessão 10: Cards de Aquisição com Glow Esmeralda ---------- */
 .grade-aquisicao-cards {
   display: grid;

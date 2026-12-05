@@ -25,7 +25,7 @@ import * as dica from './lib/dica.js';
 import * as hero from './lib/hero.js';
 import * as carrossel from './lib/carrossel.js';
 import * as portal3d from './lib/portal3d.js';
-import { montarSecoesMestre, iniciarCarrosselNoticias } from './lib/secoes.js';
+import { montarSecoesMestre, iniciarCarrosselNoticias, iniciarCicloVideosSaoJose } from './lib/secoes.js';
 import { iniciarLightbox } from './lib/lightbox.js';
 import { iniciarDockLateral } from './lib/dockLateral.js';
 import { iniciarAnimacoesEntrada } from './lib/animacoes.js';
@@ -160,6 +160,7 @@ function arrancarInterno() {
   try { hero.iniciarHero(); } catch (e) { console.warn('[pd] hero:', e); }
   try { iniciarGerenciadorVideos(); } catch (e) { console.warn('[pd] videos:', e); }
   try { iniciarCarrosselNoticias(); } catch (e) { console.warn('[pd] carrossel-noticias:', e); }
+  try { iniciarCicloVideosSaoJose(); } catch (e) { console.warn('[pd] ciclo-sao-jose:', e); }
   try { iniciarLightbox(); } catch (e) { console.warn('[pd] lightbox:', e); }
   try { iniciarDockLateral(); } catch (e) { console.warn('[pd] dock-lateral:', e); }
   try { iniciarWhatsAppFlutuante(); } catch (e) { console.warn('[pd] wa-flutuante:', e); }
