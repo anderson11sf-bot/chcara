@@ -203,8 +203,7 @@ export const possibilidades = {
       numero: '01',
       titulo: 'CASA DE CAMPO',
       tituloCompleto: 'CASA DE CAMPO CONTEMPORÂNEA',
-      imagem: '/media/img/possibilidades/casa-campo-nova.webp?v=20261124',
-      badge: 'Sugestão ilustrativa'
+      imagem: '/media/img/possibilidades/casa-campo-nova.webp?v=20261124'
     },
     {
       id: 'chale-imbuia',
@@ -219,16 +218,14 @@ export const possibilidades = {
       numero: '03',
       titulo: 'CONCEITO ARQUITETÔNICO',
       tituloCompleto: 'POSSIBILIDADES DE IMPLANTAÇÃO EXCLUSIVA',
-      imagem: '/media/img/desenvolvimento/proj-desenv-1.webp',
-      badge: 'Sugestão ilustrativa'
+      imagem: '/media/img/desenvolvimento/proj-desenv-1.webp'
     },
     {
       id: 'equestre',
       numero: '04',
       titulo: 'ESTRUTURA EQUESTRE',
       tituloCompleto: 'ESTRUTURA E EXPERIÊNCIA EQUESTRE',
-      imagem: '/media/img/possibilidades/area-equina.webp',
-      badge: 'Sugestão ilustrativa'
+      imagem: '/media/img/possibilidades/area-equina.webp'
     }
   ],
   videosTicker: [
@@ -263,7 +260,7 @@ export const possibilidades = {
       titulo: 'Chalé Junto ao Lago (Sugestão ilustrativa)'
     }
   ],
-  avisoLegal: '*Sugestão ilustrativa — As fotos e vídeos desta seção são referências conceituais e artísticas para demonstrar o potencial da área. Cada proprietário desenvolve seu projeto de forma particular, conforme seu desejo e as regras aplicáveis. As benfeitorias não estão inclusas no valor da terra nua.'
+  avisoLegal: '*Sugestão ilustrativa — Os itens identificados como "Sugestão ilustrativa" nesta seção são referências conceituais e artísticas para demonstrar o potencial da área. Cada proprietário desenvolve seu projeto de forma particular, conforme seu desejo e as regras aplicáveis. As benfeitorias não estão inclusas no valor da terra nua.'
 };
 
 /* ---------------------------------------------------------------------------

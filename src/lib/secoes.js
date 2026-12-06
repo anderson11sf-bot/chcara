@@ -700,7 +700,6 @@ export function montarSaoJose() {
     width: '896',
     height: '504'
   }));
-  imgBox1.appendChild(criar('span', { classe: 'sjc-slide-badge', texto: 'Sugestão ilustrativa' }));
   const overlay1 = criar('div', { classe: 'sjc-slide-overlay' });
   overlay1.appendChild(criar('h3', { classe: 'sjc-slide-titulo', texto: 'Nível Suíça em qualidade de vida' }));
   overlay1.appendChild(criar('p', { classe: 'sjc-slide-frase', texto: 'Primeira cidade do mundo com selo Platina ISO 37125, que avalia 133 indicadores de qualidade de vida e sustentabilidade.' }));
@@ -737,7 +736,6 @@ export function montarSaoJose() {
     width: '896',
     height: '504'
   }));
-  imgBox2.appendChild(criar('span', { classe: 'sjc-slide-badge', texto: 'Sugestão ilustrativa' }));
   const overlay2 = criar('div', { classe: 'sjc-slide-overlay' });
   overlay2.appendChild(criar('h3', { classe: 'sjc-slide-titulo', texto: 'Novo Parque da Cidade' }));
   overlay2.appendChild(criar('p', { classe: 'sjc-slide-frase', texto: 'A concessão do Parque Roberto Burle Marx foi aprovada. O projeto prevê roda-gigante, teleférico, passarelas elevadas, novo teatro e centro de convenções.' }));
